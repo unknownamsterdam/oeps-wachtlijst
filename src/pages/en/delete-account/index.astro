@@ -1,0 +1,43 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { SITE } from '../../../data/site.js';
+// 1 dec 2026: Engelse vertaling van /account-verwijderen/. Pas je de Nederlandse tekst aan, pas deze dan ook aan.
+---
+<Base
+  title="Delete account | OEPS!"
+  andere="/account-verwijderen/"
+  description="How to delete your OEPS! account and what happens to your data."
+>
+  <div class="wrap smal privacy">
+    <h1>Delete your account</h1>
+    <p class="lead">How to delete your OEPS! account, and what happens to your data.</p>
+    <p class="vertaling">This is a translation of our Dutch <a href="/account-verwijderen/" hreflang="nl" lang="nl">page</a>. If the two differ, the Dutch version applies.</p>
+
+    <h2>How to do it</h2>
+    <ol>
+      <li>Open OEPS! and sign in.</li>
+      <li>Go to <b>Account</b>.</li>
+      <li>Tap <b>Delete account</b> and confirm with <b>Yes, delete my account</b>.</li>
+    </ol>
+    <p>Can't manage, or can't sign in anymore? Email <a href={`mailto:${SITE.mail}`}>{SITE.mail}</a> from the address you signed up with. We will delete your account.</p>
+
+    <h2>What we remove right away</h2>
+    <ul>
+      <li>Your purchases, subscriptions and everything you filled in or wrote with them.</li>
+      <li>Your reminders and notifications.</li>
+      <li>The emails we kept, including proof of a purchase, and your photos and PDFs of receipts.</li>
+      <li>Your parcels, return labels, discount codes and extra email addresses.</li>
+      <li>The Gmail or Outlook connection. We revoke access and fetch nothing more.</li>
+      <li>The data about which screens you used.</li>
+    </ul>
+
+    <h2>What stays a little longer</h2>
+    <ul>
+      <li>Backups at Cloudflare disappear within 30 days.</li>
+      <li>Did you also sign up on the website? Then your name and email address are still on our mailing list at Brevo. Unsubscribe with the link at the bottom of any email, or email us and we will remove you there too.</li>
+      <li>Whatever the law requires us to keep, for example an invoice if you ever paid.</li>
+    </ul>
+
+    <p>Want to read more? See the <a href="/en/privacy/">privacy statement</a>.</p>
+  </div>
+</Base>

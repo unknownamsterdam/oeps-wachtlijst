@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../data/site.js';
+// 1 dec 2026: aparte uitlegpagina voor "account verwijderen". Google Play vraagt om een link hiernaartoe (Data safety). Moet kloppen met src/verwijderen.js in oeps-mail.
+---
+<Base
+  title="Account verwijderen | OEPS!"
+  andere="/en/delete-account/"
+  description="Zo verwijder je je OEPS!-account en wat er dan met je gegevens gebeurt."
+>
+  <div class="wrap smal privacy">
+    <h1>Account verwijderen</h1>
+    <p class="lead">Zo verwijder je je OEPS!-account, en wat er dan met je gegevens gebeurt.</p>
+
+    <h2>Zo doe je het</h2>
+    <ol>
+      <li>Open OEPS! en log in.</li>
+      <li>Ga naar <b>Account</b>.</li>
+      <li>Tik op <b>Account verwijderen</b> en bevestig met <b>Ja, verwijder mijn account</b>.</li>
+    </ol>
+    <p>Lukt het niet, of kom je er niet meer in? Mail ons via <a href={`mailto:${SITE.mail}`}>{SITE.mail}</a> vanaf het adres waarmee je je aanmeldde. Dan verwijderen wij je account.</p>
+
+    <h2>Wat we meteen weghalen</h2>
+    <ul>
+      <li>Je aankopen, abonnementen en alles wat je erbij invulde of schreef.</li>
+      <li>Je herinneringen en meldingen.</li>
+      <li>De mails die we bewaarden, ook het bewijs van een aankoop, en je foto's en pdf's van bonnen.</li>
+      <li>Je pakketten, retourlabels, kortingscodes en je extra mailadressen.</li>
+      <li>De koppeling met Gmail of Outlook. We trekken de toegang in en halen niets meer op.</li>
+      <li>De gegevens over welke schermen je gebruikte.</li>
+    </ul>
+
+    <h2>Wat nog even blijft</h2>
+    <ul>
+      <li>Reservekopieën bij Cloudflare verdwijnen binnen 30 dagen.</li>
+      <li>Heb je je ook aangemeld via de website? Dan staat je naam en e-mailadres nog in onze mailinglijst bij Brevo. Meld je af met de link onderaan elke mail, of mail ons, dan halen we je daar ook weg.</li>
+      <li>Wat de wet ons te bewaren vraagt, bijvoorbeeld een factuur als je ooit hebt betaald.</li>
+    </ul>
+
+    <p>Meer lezen? Zie de <a href="/privacy/">privacyverklaring</a>.</p>
+  </div>
+</Base>

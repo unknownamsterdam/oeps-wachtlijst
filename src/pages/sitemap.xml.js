@@ -11,6 +11,7 @@ export function GET() {
     { loc: '/hoe-zit-dat/', lastmod: vandaag },
     ...VRAGEN.map((v) => ({ loc: v.url, lastmod: v.bijgewerkt })),
     { loc: '/privacy/', lastmod: '2026-10-14' },
+    { loc: '/account-verwijderen/', lastmod: '2026-12-01' },
     { loc: '/voorwaarden/', lastmod: '2026-10-14' },
     // 14 okt: zoekpagina's
     { loc: '/retour/', lastmod: vandaag }, { loc: '/opzeggen/', lastmod: vandaag },
@@ -25,6 +26,7 @@ export function GET() {
     { loc: '/en/explained/', lastmod: vandaag },
     ...VRAGEN_EN.map((v) => ({ loc: v.url, lastmod: v.bijgewerkt })),
     { loc: '/en/privacy/', lastmod: '2026-10-22' },
+    { loc: '/en/delete-account/', lastmod: '2026-12-01' },
     { loc: '/en/terms/', lastmod: '2026-10-22' },
     { loc: '/en/returns/', lastmod: vandaag }, { loc: '/en/cancel/', lastmod: vandaag },
     { loc: '/en/warranty/', lastmod: vandaag },
