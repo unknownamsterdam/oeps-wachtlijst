@@ -1,18 +1,18 @@
 {
- "bijgewerkt": "2026-11-05",
+ "bijgewerkt": "2026-12-02",
  "paginas": [
   {
    "naam": "bol",
    "soort": "retour",
    "slug": "bol",
    "klaar": true,
-   "bijgewerkt": "2026-11-02",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.bol.com/nl/nl/klantenservice/a/5692853414002688/select",
    "zeker": 0.95,
    "retour": {
     "dagen": 30,
     "vanaf": "levering",
-    "kosten": "Terugsturen is altijd gratis.",
+    "kosten": "Terugsturen is altijd gratis",
     "manieren": [
      "account",
      "retourpunt"
@@ -37,13 +37,13 @@
    "soort": "retour",
    "slug": "coolblue",
    "klaar": true,
-   "bijgewerkt": "2026-11-02",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.coolblue.nl/klantenservice/abonnement",
    "zeker": 0.9,
    "retour": {
     "dagen": 30,
     "vanaf": "levering",
-    "kosten": "Gratis retourneren en geld terug",
+    "kosten": "gratis retourneren",
     "manieren": [
      "account",
      "winkel"
@@ -68,7 +68,7 @@
    "soort": "retour",
    "slug": "zalando",
    "klaar": true,
-   "bijgewerkt": "2026-11-02",
+   "bijgewerkt": "2026-12-01",
    "bron": null,
    "zeker": 0,
    "retour": {
@@ -152,7 +152,7 @@
    "soort": "retour",
    "slug": "h-en-m",
    "klaar": true,
-   "bijgewerkt": "2026-11-02",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www2.hm.com/nl_nl/customer-service/h-m-club/h-m-club-terms-conditions.html",
    "zeker": 0.7,
    "retour": {
@@ -183,7 +183,7 @@
    "soort": "retour",
    "slug": "zara",
    "klaar": true,
-   "bijgewerkt": "2026-11-02",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.zara.com/nl/nl/",
    "zeker": 1,
    "retour": {
@@ -215,7 +215,7 @@
    "soort": "retour",
    "slug": "mediamarkt",
    "klaar": true,
-   "bijgewerkt": "2026-11-02",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://assets.ctfassets.net/jq6pdee2ul1f/1DC9sUetJFb8iQwk9YfjZN/ae0aede56b84cb2525f429c4067db0f8/Algemene-voorwaarden-MediaMarkt-Club.pdf",
    "zeker": 0.85,
    "retour": {
@@ -518,7 +518,7 @@
    "soort": "retour",
    "slug": "aliexpress",
    "klaar": true,
-   "bijgewerkt": "2026-11-02",
+   "bijgewerkt": "2026-12-01",
    "bron": null,
    "zeker": 0.1,
    "retour": {
@@ -579,7 +579,7 @@
    "soort": "retour",
    "slug": "apple",
    "klaar": true,
-   "bijgewerkt": "2026-11-02",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.apple.com/nl/shop/account/home",
    "zeker": 0.85,
    "retour": {
@@ -650,13 +650,13 @@
    "soort": "retour",
    "slug": "action",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": null,
    "zeker": 0,
    "retour": {
     "dagen": 14,
     "vanaf": "levering",
-    "kosten": "Voor eigen rekening",
+    "kosten": "De retourkosten zijn afhankelijk van de bezorgdienst die je kiest en zijn voor…",
     "manieren": [
      "account",
      "retourpunt"
@@ -681,7 +681,7 @@
    "soort": "retour",
    "slug": "blokker",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.blokker.nl/nl/veelgestelde-vragen/categorie/algemeen/",
    "zeker": 0.95,
    "retour": {
@@ -711,13 +711,13 @@
    "soort": "retour",
    "slug": "kwantum",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": null,
    "zeker": 1,
    "retour": {
-    "dagen": null,
-    "vanaf": null,
-    "kosten": null,
+    "dagen": 14,
+    "vanaf": "levering",
+    "kosten": "Voor pakketpost voor eigen rekening, afhankelijk van pakketdienst en formaat.",
     "manieren": [
      "winkel",
      "retourpunt"
@@ -742,13 +742,13 @@
    "soort": "retour",
    "slug": "leen-bakker",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.leenbakker.nl/thuiswinkelvoorwaarden",
    "zeker": 0.65,
    "retour": {
-    "dagen": null,
-    "vanaf": null,
-    "kosten": null,
+    "dagen": 100,
+    "vanaf": "aankoop",
+    "kosten": "Retourneren in de winkel is gratis. Alle andere retourzendingen zijn voor eigen…",
     "manieren": [
      "winkel",
      "ophalen"
@@ -773,7 +773,7 @@
    "soort": "retour",
    "slug": "beter-bed",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": null,
    "zeker": 0.2,
    "retour": {
@@ -804,7 +804,7 @@
    "soort": "retour",
    "slug": "hornbach",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://media.hornbach.nl/cmsm/nl/algemene-voorwaarden-hornbach-nl-31-10-2024.pdf",
    "zeker": 0.3,
    "retour": {
@@ -835,7 +835,7 @@
    "soort": "retour",
    "slug": "gamma",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.gamma.nl/voordeelpas/veelgestelde-vragen",
    "zeker": 0.6,
    "retour": {
@@ -864,13 +864,13 @@
    "soort": "retour",
    "slug": "praxis",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": null,
    "zeker": 0,
    "retour": {
-    "dagen": null,
-    "vanaf": null,
-    "kosten": null,
+    "dagen": 30,
+    "vanaf": "levering",
+    "kosten": "Gratis retourneren in de winkel; op eigen kosten via vervoerder",
     "manieren": [
      "account",
      "winkel"
@@ -895,13 +895,13 @@
    "soort": "retour",
    "slug": "intertoys",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.intertoys.nl/klantenservice/contact",
    "zeker": 1,
    "retour": {
-    "dagen": null,
-    "vanaf": null,
-    "kosten": null,
+    "dagen": 30,
+    "vanaf": "aankoop",
+    "kosten": "Gratis retourneren in winkels of via DHL ServicePoint",
     "manieren": [
      "account",
      "winkel",
@@ -927,7 +927,7 @@
    "soort": "retour",
    "slug": "rituals",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": null,
    "zeker": 0.9,
    "retour": {
@@ -957,13 +957,13 @@
    "soort": "retour",
    "slug": "hunkemoller",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.hunkemoller.nl/membercard-legal-agreements",
    "zeker": 0.7,
    "retour": {
-    "dagen": null,
-    "vanaf": null,
-    "kosten": null,
+    "dagen": 45,
+    "vanaf": "levering",
+    "kosten": "€1,95 retourkosten worden afgetrokken van het terug te storten bedrag.",
     "manieren": [
      "winkel",
      "retourpunt"
@@ -988,13 +988,13 @@
    "soort": "retour",
    "slug": "scapino",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": null,
    "zeker": 0,
    "retour": {
-    "dagen": null,
-    "vanaf": null,
-    "kosten": null,
+    "dagen": 30,
+    "vanaf": "aankoop",
+    "kosten": "€4,95 retourkosten worden ingehouden van het terug te storten bedrag",
     "manieren": [
      "account",
      "winkel",
@@ -1019,13 +1019,13 @@
    "soort": "retour",
    "slug": "vinted",
    "klaar": true,
-   "bijgewerkt": "2026-10-08",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.vinted.nl/help/88",
    "zeker": 0.85,
    "retour": {
-    "dagen": null,
-    "vanaf": null,
-    "kosten": null,
+    "dagen": 14,
+    "vanaf": "levering",
+    "kosten": "De koper betaalt voor de retourzending, tenzij anders overeengekomen",
     "manieren": [
      "account"
     ],
@@ -1049,7 +1049,7 @@
    "soort": "retour",
    "slug": "ebay",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://cloud.forbusiness.ebay.com/startpakket-promotie",
    "zeker": 0.75,
    "retour": {
@@ -1079,7 +1079,7 @@
    "soort": "retour",
    "slug": "etsy",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://help.etsy.com/hc/nl/articles/115015672628-Je-geschorste-account-herstellen",
    "zeker": 0.7,
    "retour": {
@@ -1109,13 +1109,13 @@
    "soort": "retour",
    "slug": "philips",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.philips.nl/shop/NL_voordeelvandeexpert//faq",
    "zeker": 0.7,
    "retour": {
-    "dagen": null,
-    "vanaf": null,
-    "kosten": null,
+    "dagen": 30,
+    "vanaf": "levering",
+    "kosten": "gratis retourneren",
     "manieren": [
      "account"
     ],
@@ -1139,7 +1139,7 @@
    "soort": "retour",
    "slug": "nespresso",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.nespresso.com/nl/nl/abonnement/koffieabonnement",
    "zeker": 0.85,
    "retour": {
@@ -1169,13 +1169,13 @@
    "soort": "retour",
    "slug": "samsung",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.samsung.com/nl/",
    "zeker": 0,
    "retour": {
-    "dagen": null,
-    "vanaf": null,
-    "kosten": null,
+    "dagen": 14,
+    "vanaf": "levering",
+    "kosten": "Gratis retourneren",
     "manieren": [
      "account",
      "ophalen"
@@ -1200,13 +1200,13 @@
    "soort": "retour",
    "slug": "lego",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.lego.com/nl-nl/magazine/faq",
    "zeker": 0.95,
    "retour": {
-    "dagen": null,
-    "vanaf": null,
-    "kosten": null,
+    "dagen": 35,
+    "vanaf": "levering",
+    "kosten": "Gratis retournering voor alle items",
     "manieren": [
      "account",
      "retourpunt"
@@ -1231,13 +1231,13 @@
    "soort": "retour",
    "slug": "dyson",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.dyson.nl/over-dyson/voorwaarden/algemene-voorwaarden",
    "zeker": 0.8,
    "retour": {
-    "dagen": null,
-    "vanaf": null,
-    "kosten": null,
+    "dagen": 40,
+    "vanaf": "aankoop",
+    "kosten": "Alle kosten voor retourzendingen zijn voor rekening van de klant.",
     "manieren": [
      "retourpunt"
     ],
@@ -1261,7 +1261,7 @@
    "soort": "retour",
    "slug": "my-jewellery",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": null,
    "zeker": 0.95,
    "retour": {
@@ -1292,7 +1292,7 @@
    "soort": "retour",
    "slug": "pandora",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://nl.pandora.net/nl/returns-csc/returns-csc.html",
    "zeker": 0.3,
    "retour": {
@@ -1322,13 +1322,13 @@
    "soort": "retour",
    "slug": "bijou-brigitte",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.bijou-brigitte.com/nl/service/faq-bb-club/",
    "zeker": 0.95,
    "retour": {
-    "dagen": null,
-    "vanaf": null,
-    "kosten": null,
+    "dagen": 14,
+    "vanaf": "aankoop",
+    "kosten": "Gratis retourlabel op aanvraag; anders verzendkosten voor jouw rekening",
     "manieren": [
      "account"
     ],
@@ -1351,7 +1351,7 @@
    "soort": "retour",
    "slug": "claire-s",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": null,
    "zeker": 0,
    "retour": {
@@ -1381,7 +1381,7 @@
    "soort": "retour",
    "slug": "only",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.only-stores.com/nl/contact",
    "zeker": 1,
    "retour": {
@@ -1411,7 +1411,7 @@
    "soort": "retour",
    "slug": "pieces",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": null,
    "zeker": 1,
    "retour": {
@@ -1441,7 +1441,7 @@
    "soort": "retour",
    "slug": "prenatal",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.prenatal.nl/prenatalmoments/",
    "zeker": 0.7,
    "retour": {
@@ -1471,13 +1471,13 @@
    "soort": "retour",
    "slug": "babypark",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.babypark.nl",
    "zeker": 0.95,
    "retour": {
-    "dagen": null,
-    "vanaf": null,
-    "kosten": null,
+    "dagen": 14,
+    "vanaf": "levering",
+    "kosten": "Gratis retourneren",
     "manieren": [
      "account",
      "winkel",
@@ -1503,7 +1503,7 @@
    "soort": "retour",
    "slug": "kruidvat",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": null,
    "zeker": 0,
    "retour": {
@@ -1534,13 +1534,13 @@
    "soort": "retour",
    "slug": "zeeman",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": null,
    "zeker": 1,
    "retour": {
-    "dagen": null,
-    "vanaf": null,
-    "kosten": null,
+    "dagen": 30,
+    "vanaf": "levering",
+    "kosten": "Gratis retourneren in de winkel; retourneren via post op eigen kosten",
     "manieren": [
      "winkel",
      "retourpunt"
@@ -1564,7 +1564,7 @@
    "soort": "retour",
    "slug": "etos",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.etos.nl/vraag-en-antwoord/?faqCat=mijn-account",
    "zeker": 0.85,
    "retour": {
@@ -1598,13 +1598,13 @@
    "soort": "retour",
    "slug": "vero-moda",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.veromoda.com/nl-nl/content/faq",
    "zeker": 1,
    "retour": {
-    "dagen": null,
-    "vanaf": null,
-    "kosten": null,
+    "dagen": 100,
+    "vanaf": "levering",
+    "kosten": "2,99 EUR per bestelling",
     "manieren": [
      "account"
     ],
@@ -1628,7 +1628,7 @@
    "soort": "retour",
    "slug": "jack-en-jones",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.jackjones.com/nl-nl/jack-and-jones-club",
    "zeker": 0.7,
    "retour": {
@@ -1658,7 +1658,7 @@
    "soort": "retour",
    "slug": "dille-en-kamille",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": null,
    "zeker": 0,
    "retour": {
@@ -1689,13 +1689,13 @@
    "soort": "retour",
    "slug": "bever",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": null,
    "zeker": 0,
    "retour": {
-    "dagen": null,
-    "vanaf": null,
-    "kosten": null,
+    "dagen": 30,
+    "vanaf": "aankoop",
+    "kosten": "Gratis retourneren in de winkels of betaald per post.",
     "manieren": [
      "account",
      "winkel",
@@ -1720,13 +1720,13 @@
    "soort": "retour",
    "slug": "wibra",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.wibra.nl/",
    "zeker": 1,
    "retour": {
-    "dagen": null,
-    "vanaf": null,
-    "kosten": null,
+    "dagen": 30,
+    "vanaf": "levering",
+    "kosten": "De kosten voor het terugsturen van het pakket zijn voor jezelf.",
     "manieren": [
      "winkel",
      "ophalen"
@@ -1751,7 +1751,7 @@
    "soort": "retour",
    "slug": "ici-paris-xl",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.iciparisxl.nl/algemene-voorwaarden-beauty-member-card",
    "zeker": 0.5,
    "retour": {
@@ -1782,7 +1782,7 @@
    "soort": "retour",
    "slug": "bruna",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": null,
    "zeker": 0.1,
    "retour": {
@@ -1812,7 +1812,7 @@
    "soort": "retour",
    "slug": "lush",
    "klaar": true,
-   "bijgewerkt": "2026-11-05",
+   "bijgewerkt": "2026-12-01",
    "bron": "https://www.lush.com/nl/nl/faq/nl-algemene-voorwaarden",
    "zeker": 0.75,
    "retour": {
