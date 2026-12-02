@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.oeps.android",
+      "sha256_cert_fingerprints": [
+        "F6:50:80:8D:8A:EA:86:37:0D:B2:59:BF:8C:3E:D7:DE:FA:3C:6C:9F:26:13:65:E1:5D:AD:4B:55:45:77:06:38",
+        "9C:9C:D9:16:4C:C8:75:33:50:C0:D3:79:92:8E:53:AA:75:0C:B5:53:1B:EF:CE:D7:43:B4:41:BF:07:D6:61:42"
+      ]
+    }
+  }
+]
