@@ -1,19 +1,23 @@
 ---
 // 21 okt: rustige balk onderin die pas na wat scrollen verschijnt. Verdwijnt bij het aanmeldblok, de cookiebalk en na sluiten.
 import { taalVan, TEKST, PAD } from '../i18n.js';
+import { SITE } from '../data/site.js';
 const taal = taalVan(Astro.url.pathname);
 const T = TEKST[taal];
 const { tekst = T.balkTekst, bron = '' } = Astro.props;
 ---
 <div class="appbalk" id="appbalk" hidden role="region" aria-label={T.balkLabel}>
   <span class="appbalk-tekst">{tekst}</span>
-  <a class="appbalk-knop" href={PAD[taal].aanmelden}>{T.start}</a>
+  <a class="appbalk-knop" href={PAD[taal].aanmelden} data-play={SITE.play} data-playtekst={taal === 'en' ? 'Get the app' : 'Download de app'}>{T.start}</a>
   <button type="button" class="appbalk-dicht" aria-label={T.sluiten}>×</button>
 </div>
 <script>
   (function () {
     var balk = document.getElementById('appbalk');
     if (!balk) return;
+    // 3 dec: op Android naar de app in Google Play (alleen als SITE.play is ingevuld).
+    var knop = balk.querySelector('.appbalk-knop');
+    if (knop && knop.dataset.play && /Android/i.test(navigator.userAgent)) { knop.href = knop.dataset.play; knop.textContent = knop.dataset.playtekst; knop.target = '_blank'; knop.rel = 'noopener'; }
     var SLEUTEL = 'oeps-appbalk-dicht';
     var dicht = false;
     try { dicht = sessionStorage.getItem(SLEUTEL) === '1'; } catch (e) {}

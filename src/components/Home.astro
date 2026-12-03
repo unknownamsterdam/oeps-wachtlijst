@@ -93,6 +93,12 @@ const andere = taal === 'en' ? PAD.nl.home : PAD.en.home;
     <div>
       <h1>{X.h1a} <mark>{X.h1b}</mark></h1>
       <p class="lead">{X.lead}</p>
+      {SITE.play && (
+        <div class="play">
+          <a href={SITE.play} class="play-knop" target="_blank" rel="noopener"><img src={taal === 'en' ? '/google-play-en.png' : '/google-play-nl.png'} alt={taal === 'en' ? 'Get it on Google Play' : 'Ontdek het op Google Play'} width="200" height="77"></a>
+          <span class="play-uitleg">{taal === 'en' ? 'Android? Get the app. iPhone? Sign up below and use OEPS! in your browser.' : 'Android? Download de app. iPhone? Meld je hieronder aan en gebruik OEPS! in je browser.'}</span>
+        </div>
+      )}
       <Wachtlijst taal={taal} />
     </div>
 
@@ -188,6 +194,10 @@ const andere = taal === 'en' ? PAD.nl.home : PAD.en.home;
   .hero>div:first-child{grid-row:1 / span 2}
   .bon{grid-column:2;grid-row:2}
   .hero h1{margin-bottom:20px}
+  .play{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 20px}
+  .play-knop img{display:block;width:200px;height:auto}
+  .play-uitleg{font-size:15px;line-height:1.4;max-width:300px;color:var(--zacht)}
+  @media (max-width:800px){.hero .play.play{order:0;margin:20px 0 32px}}
   .lead{font-size:19px;color:var(--zacht);max-width:34em;margin-bottom:28px}
   .bon{background:var(--wit);font-family:"IBM Plex Mono",monospace;font-size:14px;padding:24px 22px 30px;box-shadow:0 10px 30px rgba(20,33,61,.12);transform:rotate(1.5deg);max-width:360px;justify-self:center;width:100%;
        -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,radial-gradient(circle 6px at 8px 100%,transparent 6px,#000 6.5px) bottom left/16px 10px repeat-x;

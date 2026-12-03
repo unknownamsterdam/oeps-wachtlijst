@@ -16,6 +16,9 @@ export const SITE = {
   ga4: 'G-ZT7YKY4KFQ',
   // 25 nov 2026: Awin Publisher MasterTag (publisher-ID 3166309). Laadt net als GA4 pas na "Prima". Leeg = uit.
   awin: '3166309',
+  // 3 dec 2026: link naar de app in Google Play. Leeg = de Play-knop en de Android-balk staan uit.
+  // Pas invullen als Google de app heeft goedgekeurd (Joël zegt "live").
+  play: '',
 };
 
 // De vier onderwerpen van "Hoe zit dat?" (en: de Engelse naam, 22 okt). Ze volgen de onderdelen van de app,
