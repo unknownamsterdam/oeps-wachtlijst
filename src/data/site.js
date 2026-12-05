@@ -6,6 +6,8 @@ export const SITE = {
   mail: 'hallo@oeps.app',
   // 24 nov 2026: ingeschreven bij de KvK (handelsnaam OEPS!).
   kvk: '42229858',
+  // 5 dec 2026: btw-identificatienummer (brief Belastingdienst). Openbaar bedoeld; hoort op de site en op facturen. Het ob-nummer niet tonen.
+  btw: 'NL005607755B57',
   instagram: 'https://www.instagram.com/oeps.app/',
   tiktok: 'https://www.tiktok.com/@oeps.app',
   facebook: 'https://www.facebook.com/profile.php?id=61594785122050',
