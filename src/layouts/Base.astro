@@ -1,4 +1,5 @@
 ---
+import Wachtlijst from '../components/Wachtlijst.astro';
 // De basis voor elke pagina: <head>, header, footer en de gedeelde stijl.
 import { SITE, ONDERWERPEN, onderwerpIn } from '../data/site.js';
 import { taalVan, PAD, TEKST, andereTaal } from '../i18n.js';
@@ -143,6 +144,16 @@ import Cookies from '../components/Cookies.astro';
   .bedankt b{font-stretch:112%;font-size:22px;display:block;margin-bottom:6px}
   body.aangemeld .bedankt--lijst,body.binnen .bedankt--binnen{display:block}
   body.aangemeld .formulier,body.binnen .formulier{display:none}
+  /* 5 dec: aanmelden in een pop-up */
+  .pop{border:0;padding:0;background:transparent;width:calc(100% - 32px);max-width:480px;max-height:calc(100dvh - 32px);overflow:auto;margin:auto}
+  .pop::backdrop{background:rgba(20,33,61,.55)}
+  .pop .formulier{max-width:none;padding:28px 24px 24px}
+  .pop .bedankt{max-width:none}
+  .pop-dicht{position:absolute;top:6px;right:8px;z-index:1;background:transparent;border:0;font-size:28px;line-height:1;padding:6px 10px;cursor:pointer;color:var(--marine)}
+  .pop{position:fixed}
+  .pop>.aanmeld{position:relative}
+  .aanmeld--knop .knop-aanmeld{font-size:18px;padding:15px 28px}
+  body.aangemeld .aanmeld--knop .knop-aanmeld,body.binnen .aanmeld--knop .knop-aanmeld{display:none}
   .socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
   .socials a{text-decoration:none;font-weight:600;font-size:15px;background:var(--wit);border:2px solid var(--marine);border-radius:999px;padding:7px 14px;color:var(--marine)}
   .socials a:hover{background:var(--marine);color:var(--wit)}
@@ -267,6 +278,13 @@ import Cookies from '../components/Cookies.astro';
   </div>
 </footer>
 
+{SITE.fase !== 'live' && (
+  <dialog class="pop" id="aanmeld-pop" aria-label={T.start}>
+    <button type="button" class="pop-dicht js-pop-dicht" aria-label={taal === 'en' ? 'Close' : 'Sluiten'}>×</button>
+    <Wachtlijst taal={taal} pop bron="pop" />
+  </dialog>
+)}
+
 <script is:inline define:vars={{ taal }}>
   (function(){
     // 22 okt: taal onthouden voor het inlogscherm van de app (zelfde adres, app.js leest 'oeps-taal').
@@ -294,10 +312,22 @@ import Cookies from '../components/Cookies.astro';
     // 12 nov: de eerste pagina van dit bezoek onthouden (alleen voor dit tabblad, geen cookie).
     var start = location.pathname.replace(/^\/|\/$/g, '') || 'home';
     try { var s = sessionStorage.getItem('oeps-start'); if (s) start = s; else sessionStorage.setItem('oeps-start', start.slice(0, 30)); } catch(e){}
+    var basis = (bron ? String(bron).slice(0, 40) : 'direct') + ' · start: ' + String(start).slice(0, 30);
     document.querySelectorAll('.js-bron').forEach(function(veld){
       var form = veld.value !== 'direct' ? ' / ' + veld.value : '';
-      veld.value = (bron ? String(bron).slice(0, 40) : 'direct') + ' · start: ' + String(start).slice(0, 30) + form;
+      veld.value = basis + form;
     });
+    // 5 dec: aanmelden gaat via de pop-up. Knoppen op de pagina en links naar #aanmelden (menu, voet) openen hem.
+    var pop = document.getElementById('aanmeld-pop');
+    if (pop) {
+      var popBron = pop.querySelector('.js-bron');
+      var open = function(b){ if (popBron) popBron.value = basis + ' / ' + (b || 'pop'); if (pop.showModal) pop.showModal(); else pop.setAttribute('open', ''); var n = pop.querySelector('.js-naam'); if (n && !document.body.classList.contains('aangemeld')) n.focus(); };
+      document.querySelectorAll('.js-open-aanmeld').forEach(function(k){ k.addEventListener('click', function(){ open(k.getAttribute('data-bron')); }); });
+      document.querySelectorAll('a[href$="#aanmelden"]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); open('menu'); }); });
+      pop.querySelector('.js-pop-dicht').addEventListener('click', function(){ pop.close(); });
+      pop.addEventListener('click', function(e){ if (e.target === pop) pop.close(); });
+      if (p.get('aangemeld') || p.get('binnen')) open('terug');
+    }
     document.querySelectorAll('form[name=wachtlijst]').forEach(function(form){
       var sel = form.querySelector('.js-vergeet');
       var anders = form.querySelector('.js-anders');

@@ -3,11 +3,13 @@
 // Vroeger het wachtlijstformulier. Elke inzending gaat naar /aanmelden (worker/index.js op Cloudflare),
 // die het adres in Brevo zet en daarna terugstuurt naar deze pagina met ?aangemeld=1.
 // 13 okt: vinkje voor Engels (in het Engels geschreven, zodat wie geen Nederlands leest het snapt); de app volgt die keuze.
+// 5 dec (Joël): het formulier staat nu in een pop-up (één keer per pagina, in Base). Op de pagina's zelf staat alleen een knop
+// die de pop-up opent. De vraag "Wat heb je ervoor over" is weg (leeg verborgen veld blijft). Later wordt de knop: download de app.
 // 22 okt: ook in het Engels (op /en/...). Daar gaat taal=en altijd mee, dus zonder vinkje. De antwoorden in de keuzelijsten
 // blijven in het Nederlands naar Brevo gaan (value), zodat alle aanmeldingen in één taal staan; alleen wat je ziet is Engels.
 import { SITE } from '../data/site.js';
 import { taalVan, TEKST, PAD } from '../i18n.js';
-const { compact = false, bron = 'direct', taal = taalVan(Astro.url.pathname) } = Astro.props;
+const { compact = false, bron = 'direct', taal = taalVan(Astro.url.pathname), pop = false } = Astro.props;
 const T = TEKST[taal];
 const en = taal === 'en';
 const terug = Astro.url.pathname + '?aangemeld=1#aanmelden';
@@ -28,7 +30,14 @@ const taalVeld = en
   ? '<input type="hidden" name="taal" value="en">'
   : '<label class="taalkeuze"><input type="checkbox" name="taal" value="en"> I\'d rather use OEPS! in English</label>';
 ---
-<div class={compact ? 'aanmeld aanmeld--compact' : 'aanmeld'} id="aanmelden">
+{!pop ? (
+<div class={compact ? 'aanmeld aanmeld--knop aanmeld--compact' : 'aanmeld aanmeld--knop'} id="aanmelden">
+  <button type="button" class="knop knop-aanmeld js-open-aanmeld" data-bron={bron}>{T.start}</button>
+  <div class="bedankt bedankt--binnen"><b>{T.binnenKop}</b>{T.binnenTekst}</div>
+  <div class="bedankt bedankt--lijst"><b>{T.lijstKop}</b>{T.lijstTekst}</div>
+</div>
+) : (
+<div class="aanmeld aanmeld--pop">
   <form name="wachtlijst" method="POST" action="/aanmelden/" class="formulier">
     <input type="hidden" name="terug" value={terug}>
     <input type="hidden" name="bron" class="js-bron" value={bron}>
@@ -64,11 +73,7 @@ const taalVeld = en
         </select>
         <input type="text" name="vergeet-anders" class="js-anders" maxlength="200" placeholder={T.vergeetAnders} hidden>
 
-        <label for="bedrag">{T.bedrag}</label>
-        <select id="bedrag" name="bedrag-per-maand" required>
-          <option value="" disabled selected>{T.kiesBedrag}</option>
-          {BEDRAG.map(([nl, eng]) => en ? <option value={nl}>{eng}</option> : <option>{nl}</option>)}
-        </select>
+        <input type="hidden" name="bedrag-per-maand" value="">
 
         <Fragment set:html={taalVeld} />
 
@@ -91,3 +96,4 @@ const taalVeld = en
     </div>
   </div>
 </div>
+)}
