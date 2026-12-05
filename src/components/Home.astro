@@ -249,7 +249,14 @@ const andere = taal === 'en' ? PAD.nl.home : PAD.en.home;
   section.volg p{color:var(--zacht);max-width:34em;margin-top:6px}
 
   @media (max-width:800px){
-    .hero{grid-template-columns:1fr;gap:36px;padding:16px 20px 48px}
+    .hero{grid-template-columns:1fr;gap:28px;padding:16px 20px 48px}
+    /* 5 dec (Joël): op mobiel eerst de kop, dan de telefoon met animatie, daaronder de uitlegtekst en aanmelden */
+    .hero>div:first-child{display:contents}
+    .hero>div:first-child>*{order:3}
+    .hero>div:first-child>h1{order:1;margin-bottom:0}
+    .hero>:global(.oa-blok){order:2}
+    .hero>.bon{order:4}
+    .hero .lead{margin-bottom:0}
     .bon{grid-column:auto;grid-row:auto}
     .grid,.belofte ul{grid-template-columns:1fr}
     .opl{grid-template-columns:1fr}
