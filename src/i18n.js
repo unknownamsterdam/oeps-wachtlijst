@@ -12,8 +12,8 @@ export function datum(iso, taal = 'nl') {
 
 // Vaste adressen per taal.
 export const PAD = {
-  nl: { home: '/', uitleg: '/hoe-zit-dat/', retour: '/retour/', opzeggen: '/opzeggen/', garantie: '/garantie/', voorbij: '/garantie/voorbij/', checker: '/retourchecker/', privacy: '/privacy/', voorwaarden: '/voorwaarden/', aanmelden: '/#aanmelden' },
-  en: { home: '/en/', uitleg: '/en/explained/', retour: '/en/returns/', opzeggen: '/en/cancel/', garantie: '/en/warranty/', voorbij: '/en/warranty/expired/', checker: '/en/return-checker/', privacy: '/en/privacy/', voorwaarden: '/en/terms/', aanmelden: '/en/#aanmelden' },
+  nl: { home: '/', uitleg: '/hoe-zit-dat/', retour: '/retour/', opzeggen: '/opzeggen/', garantie: '/garantie/', voorbij: '/garantie/voorbij/', checker: '/retourchecker/', privacy: '/privacy/', voorwaarden: '/voorwaarden/', aanmelden: '/#aanmelden', plus: '/plus/' },
+  en: { home: '/en/', uitleg: '/en/explained/', retour: '/en/returns/', opzeggen: '/en/cancel/', garantie: '/en/warranty/', voorbij: '/en/warranty/expired/', checker: '/en/return-checker/', privacy: '/en/privacy/', voorwaarden: '/en/terms/', aanmelden: '/en/#aanmelden', plus: '/en/plus/' },
 };
 export const andereTaal = (taal) => (taal === 'en' ? 'nl' : 'en');
 // Zelfde soort pagina in de andere taal, bijv. PAD.nl.retour <-> PAD.en.retour.
@@ -25,7 +25,7 @@ export const TEKST = {
     taalKnop: 'EN', taalKnopLabel: 'Read this page in English', taalNaam: 'English',
     menu: 'Hoofdmenu', uitleg: 'Hoe zit dat?', inloggen: 'Inloggen', start: 'Start gratis',
     voetZin: 'Eén koppeling. Wij onthouden de rest. OEPS! wordt gebouwd in Nederland.',
-    handig: 'Handig', retourtermijnen: 'Retourtermijnen', garantiePerWinkel: 'Garantie per winkel', abonnementenOpzeggen: 'Abonnementen opzeggen',
+    handig: 'Handig', retourtermijnen: 'Retourtermijnen', garantiePerWinkel: 'Garantie per winkel', abonnementenOpzeggen: 'Abonnementen opzeggen', standaardPlus: 'Standaard of Plus',
     aanmelden: 'Aanmelden', privacy: 'Privacy', voorwaarden: 'Voorwaarden', cookies: 'Cookies',
     voetOnder: 'Uitleg op deze site is algemene informatie, geen juridisch advies.',
     kruimel: 'Kruimelpad', kortGezegd: 'Kort gezegd', gecontroleerdOp: 'Gecontroleerd op', bron: 'bron', bronnen: 'bronnen', siteVan: (n) => `site van ${n}`,
@@ -48,7 +48,7 @@ export const TEKST = {
     taalKnop: 'NL', taalKnopLabel: 'Lees deze pagina in het Nederlands', taalNaam: 'Nederlands',
     menu: 'Main menu', uitleg: 'Know your rights', inloggen: 'Log in', start: 'Start free',
     voetZin: 'One connection. We remember the rest. OEPS! is built in the Netherlands.',
-    handig: 'Handy', retourtermijnen: 'Return periods', garantiePerWinkel: 'Warranty per shop', abonnementenOpzeggen: 'Cancel a subscription',
+    handig: 'Handy', retourtermijnen: 'Return periods', garantiePerWinkel: 'Warranty per shop', abonnementenOpzeggen: 'Cancel a subscription', standaardPlus: 'Standard or Plus',
     aanmelden: 'Sign up', privacy: 'Privacy', voorwaarden: 'Terms', cookies: 'Cookies',
     voetOnder: 'The information on this site is general information, not legal advice.',
     kruimel: 'Breadcrumb', kortGezegd: 'In short', gecontroleerdOp: 'Checked on', bron: 'source', bronnen: 'sources', siteVan: (n) => `${n}'s website`,

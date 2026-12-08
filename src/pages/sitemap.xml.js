@@ -9,6 +9,7 @@ export function GET() {
   const urls = [
     { loc: '/', lastmod: vandaag },
     { loc: '/hoe-zit-dat/', lastmod: vandaag },
+    { loc: '/plus/', lastmod: vandaag },
     ...VRAGEN.map((v) => ({ loc: v.url, lastmod: v.bijgewerkt })),
     { loc: '/privacy/', lastmod: '2026-10-14' },
     { loc: '/account-verwijderen/', lastmod: '2026-12-01' },
@@ -24,6 +25,7 @@ export function GET() {
     // 22 okt: Engelse pagina's
     { loc: '/en/', lastmod: vandaag },
     { loc: '/en/explained/', lastmod: vandaag },
+    { loc: '/en/plus/', lastmod: vandaag },
     ...VRAGEN_EN.map((v) => ({ loc: v.url, lastmod: v.bijgewerkt })),
     { loc: '/en/privacy/', lastmod: '2026-10-22' },
     { loc: '/en/delete-account/', lastmod: '2026-12-01' },

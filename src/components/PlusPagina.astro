@@ -1,0 +1,273 @@
+---
+// 8 dec (Joël): uitleg Standaard (gratis) tegenover Plus, in hetzelfde format als de animatie op de homepage
+// (telefoon, bijschrift, stappenbalk). Verzonnen winkel en product, zoals op de homepage.
+// Geen prijs genoemd: Plus staat nog niet open. Alleen wat al gebouwd is staat onder "Plus"; de rest onder "Straks".
+import Base from '../layouts/Base.astro';
+import Wachtlijst from './Wachtlijst.astro';
+import '../styles/oa.css';
+import { PAD, tegenhanger } from '../i18n.js';
+
+const { taal = 'nl' } = Astro.props;
+const T = {
+  nl: {
+    titel: 'OEPS! Standaard of Plus: wat is gratis en wat doet Plus extra? | OEPS!',
+    beschrijving: 'Standaard OEPS! is gratis en waarschuwt je op tijd. Plus regelt het voor je: de mail aan de winkel klaar en het opvolgen tot het geregeld is. Zo zit het.',
+    sticker: 'Standaard of Plus', h1a: 'Standaard waarschuwt.', h1b: 'Plus regelt het.',
+    lead: 'Een waarschuwing zit nooit achter een slot. Daarom is OEPS! Standaard gratis en blijft dat zo. Plus is voor als je wilt dat OEPS! het ook voor je klaarzet en opvolgt.',
+    label: 'Animatie: OEPS! Standaard en Plus',
+    standaard: 'Standaard', plus: 'Plus', gratis: 'Gratis',
+    s1Kop: 'OEPS! Standaard', s1Zin: 'OEPS! onthoudt en waarschuwt.',
+    s1: ['Je retourtermijnen, garanties, rekeningen, abonnementen en pakketten, bij elkaar', 'Een seintje op het juiste moment, nooit zonder reden', 'Wat OEPS! je opleverde: hoeveel geld je terugkreeg', 'Retourlink en bon klaar bij elke melding'],
+    s2Kop: 'OEPS! Plus', s2Zin: 'OEPS! regelt het voor je.',
+    s2: ['De mail aan de winkel voor een garantieverzoek of klacht, klaargezet met je bon erbij', 'OEPS! volgt het op en geeft een seintje als de winkel niet reageert', 'Jij kijkt het na en verstuurt zelf. Niets gaat weg zonder jouw ja'],
+    straksKop: 'Straks ook in Plus', straks: ['Meer mailboxen koppelen, bijvoorbeeld van je partner of werk', 'Het hele archief terugzoeken, met bonnen en bijlagen'],
+    prijsKop: 'En wat kost het?', prijs: 'Plus staat nog niet open. Standaard is gratis. De prijs van Plus lees je hier zodra het zover is, ruim voordat je iets betaalt.',
+    onderKop: 'Begin gratis', onder: 'Start met Standaard. Of Plus iets voor je is, zie je vanzelf.',
+    mailbox: 'Nu', overzicht: 'Overzicht', pakketten: 'Pakketten', account: 'Account',
+    winkel: 'Huis & Keuken', product: 'Espressomachine', bedrag: '€249,00',
+    nog2: 'Nog 2 dagen terugsturen', houden: 'Houden', terug: 'Terugsturen', blijft: 'Top, hij blijft!', controle: 'Alles onder controle.',
+    bonnen: 'Bonnen bewaard', inGarantie: '19 nog in garantie', bespaard: 'Bespaard', perJaar: 'per jaar', rust: 'Alles onder controle', niets: 'Niets waar je nu iets mee hoeft.',
+    nog30: 'Nog 30 dagen garantie', werkt: 'Werkt je espressomachine nog goed?', ja: 'Ja', nee: 'Nee',
+    klaar: 'Je bon staat erbij. De mail aan de winkel staat klaar.', open: 'Mail openen',
+    volg: 'Garantieverzoek: 14 dagen geen reactie', volgKlein: 'Espressomachine · verstuurd op 13 nov', opgelost: 'Opgelost', herinner: 'Herinnering',
+    volgBel: 'De winkel reageert niet. De herinneringsmail staat klaar.',
+    teksten: ['Standaard: OEPS! waarschuwt je op tijd. Altijd gratis.', 'Standaard: je ziet wat OEPS! je oplevert.', 'Plus: OEPS! zet de mail aan de winkel voor je klaar.', 'Plus: OEPS! volgt het op, tot het geregeld is.'],
+    stap: 'Stap', pauze: 'Pauze', afspelen: 'Afspelen', komma: ',',
+  },
+  en: {
+    titel: 'OEPS! Standard or Plus: what is free and what does Plus add? | OEPS!',
+    beschrijving: 'OEPS! Standard is free and warns you in time. Plus takes care of it for you: the email to the shop ready and follow-up until it is sorted. Here is how it works.',
+    sticker: 'Standard or Plus', h1a: 'Standard warns.', h1b: 'Plus sorts it.',
+    lead: 'A warning never sits behind a lock. That is why OEPS! Standard is free, and stays free. Plus is for when you want OEPS! to get it ready and follow it up as well.',
+    label: 'Animation: OEPS! Standard and Plus',
+    standaard: 'Standard', plus: 'Plus', gratis: 'Free',
+    s1Kop: 'OEPS! Standard', s1Zin: 'OEPS! remembers and warns.',
+    s1: ['Your return deadlines, warranties, bills, subscriptions and parcels, in one place', 'A heads-up at the right moment, never without a reason', 'What OEPS! saved you: how much money you got back', 'Return link and receipt ready with every alert'],
+    s2Kop: 'OEPS! Plus', s2Zin: 'OEPS! sorts it out for you.',
+    s2: ['The email to the shop for a warranty claim or complaint, ready with your receipt attached', 'OEPS! follows it up and tells you if the shop does not respond', 'You check it and hit send yourself. Nothing leaves without your yes'],
+    straksKop: 'Coming to Plus', straks: ['Connect more mailboxes, for example your partner’s or work', 'Search the whole archive, with receipts and attachments'],
+    prijsKop: 'And what does it cost?', prijs: 'Plus is not open yet. Standard is free. You will read the price of Plus here as soon as it is time, well before you pay anything.',
+    onderKop: 'Start free', onder: 'Start with Standard. Whether Plus is something for you, you will see for yourself.',
+    mailbox: 'Now', overzicht: 'Overview', pakketten: 'Parcels', account: 'Account',
+    winkel: 'Home & Kitchen', product: 'Espresso machine', bedrag: '€249.00',
+    nog2: '2 days left to return', houden: 'Keep', terug: 'Return', blijft: 'Great, it stays!', controle: 'Everything under control.',
+    bonnen: 'Receipts saved', inGarantie: '19 still under warranty', bespaard: 'Saved', perJaar: 'per year', rust: 'Everything under control', niets: 'Nothing you need to do right now.',
+    nog30: '30 days of warranty left', werkt: 'Is your espresso machine still working well?', ja: 'Yes', nee: 'No',
+    klaar: 'Your receipt is attached. The email to the shop is ready.', open: 'Open the email',
+    volg: 'Warranty claim: no reply in 14 days', volgKlein: 'Espresso machine · sent on 13 Nov', opgelost: 'Sorted', herinner: 'Reminder',
+    volgBel: 'The shop is not responding. The reminder email is ready.',
+    teksten: ['Standard: OEPS! warns you in time. Always free.', 'Standard: you see what OEPS! saves you.', 'Plus: OEPS! gets the email to the shop ready for you.', 'Plus: OEPS! follows it up, until it is sorted.'],
+    stap: 'Step', pauze: 'Pause', afspelen: 'Play', komma: '.',
+  },
+}[taal];
+const js = JSON.stringify({ teksten: T.teksten, standaard: T.standaard, plus: T.plus, komma: T.komma, pauze: T.pauze, afspelen: T.afspelen });
+---
+<Base title={T.titel} description={T.beschrijving} taal={taal} andere={tegenhanger(taal, 'plus')}>
+  <div class="wrap plus-hero">
+    <div class="plus-tekst">
+      <span class="sticker">{T.sticker}</span>
+      <h1>{T.h1a} <mark>{T.h1b}</mark></h1>
+      <p class="lead">{T.lead}</p>
+
+      <div class="twee">
+        <div class="kaartje st">
+          <span class="chip">{T.gratis}</span>
+          <h2>{T.s1Kop}</h2>
+          <p class="zin">{T.s1Zin}</p>
+          <ul>{T.s1.map((r) => <li>{r}</li>)}</ul>
+        </div>
+        <div class="kaartje pl">
+          <span class="chip geel">Plus</span>
+          <h2>{T.s2Kop}</h2>
+          <p class="zin">{T.s2Zin}</p>
+          <ul>{T.s2.map((r) => <li>{r}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="oa-plus">
+      <div class="oa" id="sp-podium" data-scene="pa" data-js={js} aria-label={T.label}>
+        <div class="telefoon">
+          <div class="scherm">
+            <div class="status"><span>9:41</span><span class="datum" id="sp-label">{T.standaard}</span></div>
+
+            <section class="sc sc2 pa" aria-hidden="true">
+              <h3>{T.mailbox}</h3>
+              <div class="oa-kaart vraag">
+                <span class="wie">{T.winkel}</span>
+                <div class="kopje">{T.nog2}</div>
+                <span class="oa-klein">{T.product} · {T.bedrag}</span>
+                <div class="knoppen"><span class="kn gekozen">{T.houden}<i class="tik"></i></span><span class="kn">{T.terug}</span></div>
+                <div class="klaar"><div><div class="vinkje">✓</div>{T.blijft}<span>{T.controle}</span></div></div>
+              </div>
+              <div class="grijsrij"></div>
+            </section>
+
+            <section class="sc sc4 pb" aria-hidden="true">
+              <h3>{T.overzicht}</h3>
+              <div class="stand"><span class="oa-klein">{T.bonnen}</span><span class="bedrag">144</span><span class="oa-klein">{T.inGarantie}</span></div>
+              <div class="bespaard"><span class="oa-klein">{T.bespaard}</span><span class="bedrag" id="sp-teller">€231{T.komma}36</span><span class="oa-klein">{T.perJaar}</span></div>
+              <div class="oa-kaart rustig" style="text-align:center"><div class="vinkje">✓</div><b>{T.rust}</b><span class="oa-klein">{T.niets}</span></div>
+            </section>
+
+            <section class="sc sc3 pc" aria-hidden="true">
+              <h3>{T.mailbox}</h3>
+              <div class="oa-kaart vraag">
+                <span class="wie">{T.winkel}</span>
+                <div class="kopje">{T.nog30}</div>
+                <span class="oa-klein">{T.werkt}</span>
+                <div class="knoppen"><span class="kn">{T.ja}</span><span class="kn gekozen">{T.nee}<i class="tik"></i></span></div>
+              </div>
+              <div class="bel">{T.klaar}<span class="kn">{T.open}</span></div>
+            </section>
+
+            <section class="sc sc3 pd" aria-hidden="true">
+              <h3>{T.mailbox}</h3>
+              <div class="oa-kaart vraag">
+                <span class="wie">{T.winkel}</span>
+                <div class="kopje">{T.volg}</div>
+                <span class="oa-klein">{T.volgKlein}</span>
+                <div class="knoppen"><span class="kn">{T.opgelost}</span><span class="kn gekozen">{T.herinner}<i class="tik"></i></span></div>
+              </div>
+              <div class="bel">{T.volgBel}<span class="kn">{T.open}</span></div>
+            </section>
+
+            <div class="tabs" aria-hidden="true">
+              <span class="tab t-nu"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{T.mailbox}</span>
+              <span class="tab t-ov"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg>{T.overzicht}</span>
+              <span class="tab"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>{T.pakketten}</span>
+              <span class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>{T.account}</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="bijschrift" id="sp-bijschrift" aria-live="polite">{T.teksten[0]}</p>
+        <div class="bediening">
+          {[1, 2, 3, 4].map((n) => <button class="balk" data-naar={n} aria-label={`${T.stap} ${n}`}><i></i></button>)}
+          <button class="pauze" id="sp-pauze" aria-label={T.pauze}>❚❚</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap plus-onder">
+    <div class="straks">
+      <h2>{T.straksKop}</h2>
+      <ul>{T.straks.map((r) => <li>{r}</li>)}</ul>
+    </div>
+    <div class="prijs">
+      <h2>{T.prijsKop}</h2>
+      <p>{T.prijs}</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="onderaan">
+      <div>
+        <h2>{T.onderKop}</h2>
+        <p>{T.onder}</p>
+      </div>
+      <Wachtlijst compact bron="plus" taal={taal} />
+    </section>
+  </div>
+</Base>
+
+<style is:global>
+.oa[data-scene="pa"] .pa, .oa[data-scene="pb"] .pb, .oa[data-scene="pc"] .pc, .oa[data-scene="pd"] .pd { opacity: 1; visibility: visible; }
+.oa[data-scene="pa"] .t-nu, .oa[data-scene="pc"] .t-nu, .oa[data-scene="pd"] .t-nu, .oa[data-scene="pb"] .t-ov { color: var(--marine); font-weight: 800; }
+.oa .datum.plus { background: var(--geel); }
+.oa.speel .pc .tik, .oa.speel .pd .tik { animation-delay: 1.6s; }
+.oa.speel .pc .gekozen, .oa.speel .pd .gekozen { animation: druk .3s 1.95s both; }
+.oa .pc .gekozen, .oa .pd .gekozen { background: var(--marine); color: var(--wit); }
+.oa.speel .pd .bel { animation: kaartIn .45s 2.3s cubic-bezier(.2,.8,.3,1.2) both; }
+</style>
+
+<style>
+  .plus-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:start;padding-top:32px}
+  .sticker{display:inline-block;background:var(--wit);border:3px solid var(--marine);border-radius:999px;font-weight:800;font-size:14px;padding:4px 12px;transform:rotate(-2deg);margin-bottom:14px}
+  .lead{font-size:20px;color:var(--zacht);max-width:34em;margin:14px 0 28px}
+  .twee{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .kaartje{background:var(--wit);border-radius:var(--rond);padding:24px;box-shadow:var(--schaduw);border:3px solid transparent}
+  .kaartje.pl{border-color:var(--marine)}
+  .chip{display:inline-block;font-weight:800;font-size:13px;border:2px solid var(--marine);border-radius:999px;padding:2px 10px;margin-bottom:10px}
+  .chip.geel{background:var(--geel)}
+  .kaartje h2{font-size:26px}
+  .kaartje .zin{font-weight:700;margin:4px 0 14px}
+  .kaartje ul{list-style:none;display:grid;gap:10px}
+  .kaartje li{position:relative;padding-left:26px}
+  .kaartje li::before{content:"✓";position:absolute;left:0;top:0;font-weight:900;color:#2E9E6E}
+  .oa-plus{justify-self:center}
+  .plus-onder{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+  .straks,.prijs{background:var(--wit);border-radius:var(--rond);padding:24px;box-shadow:var(--schaduw)}
+  .straks h2,.prijs h2{font-size:22px;margin-bottom:10px}
+  .straks ul{list-style:none;display:grid;gap:8px}
+  .straks li{position:relative;padding-left:26px}
+  .straks li::before{content:"+";position:absolute;left:0;top:0;font-weight:900}
+  .onderaan{margin-top:28px;background:var(--geel);border-radius:var(--rond);padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+  .onderaan p{margin-top:6px}
+  @media (max-width:900px){
+    .plus-hero{grid-template-columns:1fr;gap:28px}
+    .twee,.plus-onder,.onderaan{grid-template-columns:1fr}
+    .lead{font-size:17px}
+  }
+</style>
+
+<script is:inline>
+(() => {
+  const podium = document.getElementById('sp-podium'); if (!podium) return;
+  const D = JSON.parse(podium.dataset.js);
+  const label = document.getElementById('sp-label');
+  const bijschrift = document.getElementById('sp-bijschrift');
+  const teller = document.getElementById('sp-teller');
+  const balken = [...podium.querySelectorAll('.balk i')];
+  const pauzeKnop = document.getElementById('sp-pauze');
+  const DUUR = 4200;
+  const SCENES = ['pa', 'pb', 'pc', 'pd'];
+  const stil = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let scene = 0, start = 0, verstreken = 0, gepauzeerd = stil, inBeeld = true;
+  const geld = (n) => '€' + n.toFixed(2).replace('.', D.komma);
+  function speel(n) {
+    scene = n; verstreken = 0; start = performance.now();
+    podium.dataset.scene = SCENES[n];
+    podium.classList.remove('speel'); void podium.offsetWidth; if (!stil) podium.classList.add('speel');
+    bijschrift.textContent = D.teksten[n];
+    label.textContent = n < 2 ? D.standaard : D.plus;
+    label.classList.toggle('plus', n >= 2);
+    label.classList.remove('flip'); void label.offsetWidth; label.classList.add('flip');
+    balken.forEach((b, i) => { b.style.width = i < n ? '100%' : '0'; });
+    if (SCENES[n] === 'pb' && !stil) {
+      const doel = 231.36, t0 = performance.now() + 500;
+      const stap = (t) => {
+        const p = Math.min(1, Math.max(0, (t - t0) / 1200));
+        teller.textContent = geld(doel * (1 - Math.pow(1 - p, 3)));
+        if (p < 1 && SCENES[scene] === 'pb') requestAnimationFrame(stap);
+      };
+      teller.textContent = geld(0); requestAnimationFrame(stap);
+    }
+  }
+  function klok(t) {
+    if (!gepauzeerd && inBeeld) {
+      verstreken = t - start;
+      if (balken[scene]) balken[scene].style.width = Math.min(100, verstreken / DUUR * 100) + '%';
+      if (verstreken >= DUUR) speel((scene + 1) % SCENES.length);
+    } else if (!gepauzeerd) start = t - verstreken;
+    requestAnimationFrame(klok);
+  }
+  function zetPauze(aan) {
+    gepauzeerd = aan;
+    podium.classList.toggle('gepauzeerd', aan);
+    pauzeKnop.textContent = aan ? '▶' : '❚❚';
+    pauzeKnop.setAttribute('aria-label', aan ? D.afspelen : D.pauze);
+    if (!aan) start = performance.now() - verstreken;
+  }
+  pauzeKnop.onclick = () => zetPauze(!gepauzeerd);
+  podium.querySelectorAll('.balk').forEach((b) => b.onclick = () => { speel(+b.dataset.naar - 1); });
+  if ('IntersectionObserver' in window) {
+    inBeeld = false;
+    new IntersectionObserver((e) => { const zicht = e[0].isIntersecting; if (zicht && !inBeeld && !gepauzeerd) speel(scene); inBeeld = zicht; }, { threshold: 0.4 }).observe(podium);
+  }
+  speel(0);
+  if (stil) zetPauze(true);
+  requestAnimationFrame(klok);
+})();
+</script>

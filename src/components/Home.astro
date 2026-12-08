@@ -39,6 +39,7 @@ const X = {
     ],
     oplSlot: 'Meteen merkbaar: OEPS! telt bij hoeveel geld je terugkreeg en hoe vaak je iets op tijd regelde.',
     hoeKop: 'Hoe zit dat?', alles: 'Alles bekijken →', hoeSub: 'Je hebt vaak meer rechten dan je denkt. Simpel uitgelegd.',
+    plusKop: 'Standaard of Plus?', plusTekst: 'Standaard is gratis en waarschuwt je op tijd. Plus zet de mail aan de winkel voor je klaar en volgt het op.', plusLink: 'Bekijk het verschil →',
     belofteKop: 'Onze belofte',
     belofte: [
       ['Geen melding zonder reden.', 'Geel betekent: hier moet je iets mee.'],
@@ -76,6 +77,7 @@ const X = {
     ],
     oplSlot: 'You see it quickly: OEPS! keeps count of the money you got back and how often you sorted something out in time.',
     hoeKop: 'Know your rights', alles: 'See all →', hoeSub: 'You often have more rights than you think. Simply explained, for shopping in the Netherlands.',
+    plusKop: 'Standard or Plus?', plusTekst: 'Standard is free and warns you in time. Plus gets the email to the shop ready for you and follows it up.', plusLink: 'See the difference →',
     belofteKop: 'Our promise',
     belofte: [
       ['No alert without a reason.', 'Yellow means: you need to do something.'],
@@ -168,6 +170,18 @@ const andere = taal === 'en' ? PAD.nl.home : PAD.en.home;
     </div>
   </section>
 
+  <section class="plusblok">
+    <div class="wrap">
+      <div class="plusrij">
+        <div>
+          <h2>{X.plusKop}</h2>
+          <p>{X.plusTekst}</p>
+        </div>
+        <a href={PAD[taal].plus} class="alles">{X.plusLink}</a>
+      </div>
+    </div>
+  </section>
+
   <section class="belofte">
     <div class="wrap">
       <h2>{X.belofteKop}</h2>
@@ -229,7 +243,7 @@ const andere = taal === 'en' ? PAD.nl.home : PAD.en.home;
   .oplk{background:var(--grijs);border-radius:var(--rond);padding:20px;font-size:16px}
   .oplk .g{display:inline-block;background:var(--geel);font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:26px;padding:2px 10px;border-radius:10px;margin-bottom:12px}
   .oplk b{display:block;font-stretch:112%;font-size:18px;margin-bottom:6px}
-  .oplslot{margin-top:22px;font-weight:600;max-width:640px}
+  .oplslot{margin-top:22px;font-weight:600}
 
   /* Gescheurde bon-rand: maar op twee plekken, boven en onder het witte blok */
   section.rand-boven{padding-top:76px;-webkit-mask:linear-gradient(#000 0 0) bottom/100% calc(100% - 10px) no-repeat,radial-gradient(circle 6px at 8px 0,transparent 6px,#000 6.5px) top left/16px 10px repeat-x;mask:linear-gradient(#000 0 0) bottom/100% calc(100% - 10px) no-repeat,radial-gradient(circle 6px at 8px 0,transparent 6px,#000 6.5px) top left/16px 10px repeat-x}
@@ -240,6 +254,10 @@ const andere = taal === 'en' ? PAD.nl.home : PAD.en.home;
   .alles:hover{text-decoration:underline}
   .sub{color:var(--zacht);margin:6px 0 22px;font-size:17px}
 
+  .plusblok{padding:40px 0 8px}
+  .plusrij{background:var(--wit);border-radius:var(--rond);padding:26px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:var(--schaduw)}
+  .plusrij p{color:var(--zacht);margin-top:4px;max-width:44em}
+  @media (max-width:800px){.plusrij{flex-direction:column;align-items:flex-start}}
   .belofte{padding:56px 0}
   .belofte h2{margin-bottom:28px}
   .belofte ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}

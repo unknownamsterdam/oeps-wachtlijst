@@ -14,6 +14,7 @@ const X = {
     beschrijving: 'Hoe lang mag je iets terugsturen? Wanneer mag je opzeggen? Wat als iets kapotgaat? Korte, simpele antwoorden op vragen over je huishouden.',
     kruimel: 'Hoe zit dat?', sticker: 'Simpel uitgelegd', h1a: 'Hoe zit', h1b: 'dat?',
     lead: 'Terugsturen, garantie, opzeggen, duurder worden. Je hebt vaak meer rechten dan je denkt. Hier lees je hoe het zit, in gewone taal.',
+    kies: 'Kies een onderwerp', vragenTelling: (n) => (n === 1 ? '1 vraag' : `${n} vragen`),
     onderKop: 'Liever niet alles zelf onthouden?',
     onder: 'OEPS! houdt straks je retourdagen, garanties, opzegtermijnen en prijzen voor je bij. Probeer het gratis, je bent zo binnen.',
   },
@@ -22,6 +23,7 @@ const X = {
     beschrijving: 'How long can you send something back? When can you cancel? What if something breaks? Short, simple answers about Dutch consumer rights, in English.',
     kruimel: 'Know your rights', sticker: 'Simply explained', h1a: 'Know your', h1b: 'rights',
     lead: 'Sending things back, warranty, cancelling, prices going up. You often have more rights than you think. Here is how it works in the Netherlands, in plain English.',
+    kies: 'Pick a topic', vragenTelling: (n) => (n === 1 ? '1 question' : `${n} questions`),
     onderKop: 'Rather not remember it all yourself?',
     onder: 'OEPS! keeps track of your return days, warranties, notice periods and prices for you. Try it for free, you’re in within a minute.',
   },
@@ -45,8 +47,22 @@ const schema = [{
   </section>
 
   <div class="wrap">
+    <nav class="onderwerpen" aria-label={X.kies}>
+      {groepen.map((g) => (
+        <a href={`#${g.sleutel}`} class={`onderwerp bg-${g.kleur}`} data-naar={g.sleutel}>
+          <Plaatje naam={g.plaatje} grootte={72} />
+          <span class="onderwerp-tekst">
+            <b>{g.naam}</b>
+            <small>{g.kort}</small>
+            <em>{X.vragenTelling(g.vragen.length)}</em>
+          </span>
+        </a>
+      ))}
+    </nav>
+
     {groepen.map((g) => (
       <section class="groep" id={g.sleutel}>
+        <h2 class="groep-titel">{g.naam}</h2>
         <div class={`groep-kop bg-${g.kleur}`}>
           <Plaatje naam={g.plaatje} grootte={88} />
           <div>
@@ -72,10 +88,52 @@ const schema = [{
   </div>
 </Base>
 
+<script is:inline>
+(() => {
+  // Met JavaScript: bovenaan de onderwerpen, de vragen van het gekozen onderwerp eronder. Zonder JavaScript staat alles gewoon onder elkaar.
+  const groepen = [...document.querySelectorAll('.groep')];
+  const tegels = [...document.querySelectorAll('.onderwerp')];
+  if (!groepen.length) return;
+  document.documentElement.classList.add('kies-onderwerp');
+  const toon = (sleutel, scroll) => {
+    groepen.forEach((g) => g.classList.toggle('open', g.id === sleutel));
+    tegels.forEach((t) => t.classList.toggle('actief', t.dataset.naar === sleutel));
+    if (scroll) {
+      const g = document.getElementById(sleutel);
+      if (g) setTimeout(() => g.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+    }
+  };
+  tegels.forEach((t) => t.addEventListener('click', (e) => {
+    e.preventDefault();
+    const sleutel = t.dataset.naar;
+    history.replaceState(null, '', '#' + sleutel);
+    toon(sleutel, window.matchMedia('(max-width:800px)').matches);
+  }));
+  const vanHash = () => { const s = location.hash.slice(1); return groepen.some((g) => g.id === s) ? s : null; };
+  window.addEventListener('hashchange', () => { const s = vanHash(); if (s) toon(s, true); });
+  const start = vanHash();
+  if (start) toon(start, true);
+  else if (window.matchMedia('(min-width:801px)').matches) toon(groepen[0].id, false);
+})();
+</script>
+
 <style>
   .intro{padding:36px 0 28px}
   .sticker{display:inline-block;background:var(--wit);border:3px solid var(--marine);border-radius:999px;font-weight:800;font-size:14px;padding:4px 12px;transform:rotate(-2deg);margin-bottom:14px}
   .lead{font-size:20px;color:var(--zacht);max-width:34em;margin-top:14px}
+  .onderwerpen{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .onderwerp{display:flex;align-items:center;gap:14px;border-radius:var(--rond);padding:16px 18px;text-decoration:none;border:3px solid transparent;box-shadow:var(--schaduw);transition:transform .12s}
+  .onderwerp:hover{transform:translateY(-2px)}
+  .onderwerp.actief{border-color:var(--marine)}
+  .onderwerp-tekst{display:grid;gap:1px}
+  .onderwerp b{font-size:21px;font-stretch:108%;line-height:1.15}
+  .onderwerp small{color:var(--zacht);font-size:15px}
+  .onderwerp em{font-style:normal;font-weight:800;font-size:13px;margin-top:4px}
+  .groep-titel{display:none}
+  :global(html.kies-onderwerp) .groep{display:none}
+  :global(html.kies-onderwerp) .groep.open{display:block;margin-top:26px}
+  :global(html.kies-onderwerp) .groep .groep-kop{display:none}
+  :global(html.kies-onderwerp) .groep .groep-titel{display:block;font-size:24px;margin-bottom:12px}
   .groep{display:grid;grid-template-columns:320px 1fr;gap:16px;margin-top:22px;scroll-margin-top:90px}
   .groep-kop{display:flex;gap:14px;align-items:center;border-radius:var(--rond);padding:18px}
   .groep-kop h2{font-size:24px}
@@ -87,6 +145,11 @@ const schema = [{
   .onderaan{margin-top:48px;background:var(--geel);border-radius:var(--rond);padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
   .onderaan p{margin-top:6px}
   @media (max-width:800px){
+    .onderwerpen{grid-template-columns:1fr 1fr;gap:10px}
+    .onderwerp{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px;border-radius:18px}
+    .onderwerp :global(.plaatje){width:48px;height:48px}
+    .onderwerp b{font-size:17px}
+    .onderwerp small{font-size:13px}
     .groep{grid-template-columns:1fr;gap:8px;margin-top:18px}
     .groep-kop{padding:10px 14px;gap:10px;border-radius:18px}
     .groep-kop :global(.plaatje){width:52px;height:52px}
