@@ -1,11 +1,12 @@
 ---
 // 8 dec (Joël): uitleg Standaard (gratis) tegenover Plus, in hetzelfde format als de animatie op de homepage
 // (telefoon, bijschrift, stappenbalk). Verzonnen winkel en product, zoals op de homepage.
-// Geen prijs genoemd: Plus staat nog niet open. Alleen wat al gebouwd is staat onder "Plus"; de rest onder "Straks".
+// Prijzen staan erop (€4,99/maand, €49/jaar, 30 dagen gratis; 8 dec). Alleen wat al gebouwd is staat onder "Plus"; de rest onder "Straks".
 import Base from '../layouts/Base.astro';
 import Wachtlijst from './Wachtlijst.astro';
 import '../styles/oa.css';
 import { PAD, tegenhanger } from '../i18n.js';
+import { SITE } from '../data/site.js';
 
 const { taal = 'nl' } = Astro.props;
 const T = {
@@ -19,9 +20,9 @@ const T = {
     s1Kop: 'OEPS! Standaard', s1Zin: 'OEPS! onthoudt en waarschuwt.',
     s1: ['Je retourtermijnen, garanties, rekeningen, abonnementen en pakketten, bij elkaar', 'Een seintje op het juiste moment, nooit zonder reden', 'Wat OEPS! je opleverde: hoeveel geld je terugkreeg', 'Retourlink en bon klaar bij elke melding'],
     s2Kop: 'OEPS! Plus', s2Zin: 'OEPS! regelt het voor je.',
-    s2: ['De mail aan de winkel voor een garantieverzoek of klacht, klaargezet met je bon erbij', 'OEPS! volgt het op en geeft een seintje als de winkel niet reageert', 'Jij kijkt het na en verstuurt zelf. Niets gaat weg zonder jouw ja'],
+    s2: ['Garantie of klacht? De mail aan de winkel staat klaar, met je bon erbij. Jij hoeft niets te schrijven', 'OEPS! blijft erachteraan. Reageert de winkel na 14 dagen niet, dan krijg je een seintje met de herinneringsmail al klaar', 'Jij houdt de regie: niets gaat weg zonder jouw ja'],
     straksKop: 'Straks ook in Plus', straks: ['Meer mailboxen koppelen, bijvoorbeeld van je partner of werk', 'Het hele archief terugzoeken, met bonnen en bijlagen'],
-    prijsKop: 'En wat kost het?', prijs: 'Plus staat nog niet open. Standaard is gratis. De prijs van Plus lees je hier zodra het zover is, ruim voordat je iets betaalt.',
+    prijsKop: 'Wat kost Plus?', prijsSub: 'Standaard blijft gratis. Plus probeer je eerst 30 dagen gratis. Opzeggen kan altijd in Google Play.', maand: 'Per maand', maandBedrag: '€4,99', maandOnder: 'per maand', jaar: 'Per jaar', jaarBedrag: '€49', jaarOnder: 'per jaar, je bespaart €10,88', voordeligst: 'Voordeligst', terugverdien: 'Een gemiste retour is gemiddeld €40 weg. Plus kost €49 per jaar.', playAlt: 'Ontdek het op Google Play', playImg: '/google-play-nl.png', binnenkort: 'Binnenkort in de Play Store',
     onderKop: 'Begin gratis', onder: 'Start met Standaard. Of Plus iets voor je is, zie je vanzelf.',
     mailbox: 'Nu', overzicht: 'Overzicht', pakketten: 'Pakketten', account: 'Account',
     winkel: 'Huis & Keuken', product: 'Espressomachine', bedrag: '€249,00',
@@ -44,9 +45,9 @@ const T = {
     s1Kop: 'OEPS! Standard', s1Zin: 'OEPS! remembers and warns.',
     s1: ['Your return deadlines, warranties, bills, subscriptions and parcels, in one place', 'A heads-up at the right moment, never without a reason', 'What OEPS! saved you: how much money you got back', 'Return link and receipt ready with every alert'],
     s2Kop: 'OEPS! Plus', s2Zin: 'OEPS! sorts it out for you.',
-    s2: ['The email to the shop for a warranty claim or complaint, ready with your receipt attached', 'OEPS! follows it up and tells you if the shop does not respond', 'You check it and hit send yourself. Nothing leaves without your yes'],
+    s2: ['Warranty or complaint? The email to the shop is ready, with your receipt attached. You write nothing', 'OEPS! keeps on it. If the shop has not replied after 14 days, you get a heads-up with the reminder email already written', 'You stay in charge: nothing leaves without your yes'],
     straksKop: 'Coming to Plus', straks: ['Connect more mailboxes, for example your partner’s or work', 'Search the whole archive, with receipts and attachments'],
-    prijsKop: 'And what does it cost?', prijs: 'Plus is not open yet. Standard is free. You will read the price of Plus here as soon as it is time, well before you pay anything.',
+    prijsKop: 'What does Plus cost?', prijsSub: 'Standard stays free. Try Plus free for 30 days first. You can cancel any time in Google Play.', maand: 'Monthly', maandBedrag: '€4.99', maandOnder: 'per month', jaar: 'Yearly', jaarBedrag: '€49', jaarOnder: 'per year, you save €10.88', voordeligst: 'Best value', terugverdien: 'A missed return is on average €40 gone. Plus costs €49 a year.', playAlt: 'Get it on Google Play', playImg: '/google-play-en.png', binnenkort: 'Coming soon to the Play Store',
     onderKop: 'Start free', onder: 'Start with Standard. Whether Plus is something for you, you will see for yourself.',
     mailbox: 'Now', overzicht: 'Overview', pakketten: 'Parcels', account: 'Account',
     winkel: 'Home & Kitchen', product: 'Espresso machine', bedrag: '€249.00',
@@ -150,14 +151,27 @@ const js = JSON.stringify({ teksten: T.teksten, standaard: T.standaard, plus: T.
     </div>
   </div>
 
+  <div class="wrap">
+    <section class="prijsblok">
+      <h2>{T.prijsKop}</h2>
+      <p class="sub">{T.prijsSub}</p>
+      <div class="prijzen">
+        <div class="pk"><span class="pl">{T.maand}</span><b>{T.maandBedrag}</b><small>{T.maandOnder}</small></div>
+        <div class="pk best"><span class="chip geel">{T.voordeligst}</span><span class="pl">{T.jaar}</span><b>{T.jaarBedrag}</b><small>{T.jaarOnder}</small></div>
+      </div>
+      <p class="terug">{T.terugverdien}</p>
+      <div class="playrij">
+        {SITE.play
+          ? <a href={SITE.play} target="_blank" rel="noopener"><img src={T.playImg} alt={T.playAlt} width="200" height="77"></a>
+          : <span class="binnenkort"><img src={T.playImg} alt="" width="200" height="77"><em>{T.binnenkort}</em></span>}
+      </div>
+    </section>
+  </div>
+
   <div class="wrap plus-onder">
     <div class="straks">
       <h2>{T.straksKop}</h2>
       <ul>{T.straks.map((r) => <li>{r}</li>)}</ul>
-    </div>
-    <div class="prijs">
-      <h2>{T.prijsKop}</h2>
-      <p>{T.prijs}</p>
     </div>
   </div>
 
@@ -197,7 +211,23 @@ const js = JSON.stringify({ teksten: T.teksten, standaard: T.standaard, plus: T.
   .kaartje li{position:relative;padding-left:26px}
   .kaartje li::before{content:"✓";position:absolute;left:0;top:0;font-weight:900;color:#2E9E6E}
   .oa-plus{justify-self:center}
-  .plus-onder{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+  .plus-onder{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
+  .prijsblok{background:var(--wit);border-radius:var(--rond);padding:28px;box-shadow:var(--schaduw);margin-top:28px;border:3px solid var(--marine)}
+  .prijsblok h2{font-size:30px}
+  .prijsblok .sub{color:var(--zacht);margin:6px 0 20px;font-size:18px}
+  .prijzen{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:640px}
+  .pk{display:grid;gap:2px;border:3px solid var(--marine);border-radius:18px;padding:18px 20px;position:relative}
+  .pk.best{background:var(--geel)}
+  .pk .chip{justify-self:start;margin-bottom:6px;background:var(--wit)}
+  .pk .pl{font-weight:800}
+  .pk b{font-size:44px;font-stretch:108%;line-height:1.1}
+  .pk small{color:var(--marine);font-size:15px}
+  .terug{margin-top:18px;font-weight:700}
+  .playrij{margin-top:18px}
+  .playrij img{display:block;width:200px;height:auto}
+  .binnenkort{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .binnenkort img{opacity:.45}
+  .binnenkort em{font-style:normal;font-weight:700;color:var(--zacht)}
   .straks,.prijs{background:var(--wit);border-radius:var(--rond);padding:24px;box-shadow:var(--schaduw)}
   .straks h2,.prijs h2{font-size:22px;margin-bottom:10px}
   .straks ul{list-style:none;display:grid;gap:8px}
@@ -206,6 +236,8 @@ const js = JSON.stringify({ teksten: T.teksten, standaard: T.standaard, plus: T.
   .onderaan{margin-top:28px;background:var(--geel);border-radius:var(--rond);padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
   .onderaan p{margin-top:6px}
   @media (max-width:900px){
+    .prijzen{grid-template-columns:1fr}
+    .pk b{font-size:38px}
     .plus-hero{grid-template-columns:1fr;gap:28px}
     .twee,.plus-onder,.onderaan{grid-template-columns:1fr}
     .lead{font-size:17px}
