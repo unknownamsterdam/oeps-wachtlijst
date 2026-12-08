@@ -7,6 +7,7 @@ export const SITE = {
   // 24 nov 2026: ingeschreven bij de KvK (handelsnaam OEPS!).
   kvk: '42229858',
   instagram: 'https://www.instagram.com/oeps.app/',
+  tiktok: 'https://www.tiktok.com/@oeps.app',
   facebook: 'https://www.facebook.com/profile.php?id=61594785122050',
   // Fase van het product. Zet op 'live' zodra de app beschikbaar is:
   // dan veranderen knoppen en teksten van "wachtlijst" naar "probeer OEPS!".
