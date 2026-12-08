@@ -56,7 +56,7 @@ Een voorbeeld dat de Consumentenbond geeft: gaat de auto binnen een jaar niet me
 ## Wat doe je als de handelaar niet wil?
 
 - Meld het probleem **schriftelijk** en geef een termijn om het te herstellen. Zo raadt ook de Rijksoverheid het aan.
-- Is de handelaar aangesloten bij de **Geschillencommissie** (veel garages via Bovag)? Dan kun je daar je klacht indienen. Radar zegt dat dit maar een klein bedrag kost.
+- Is de handelaar aangesloten bij de **[Geschillencommissie](https://www.degeschillencommissie.nl)** (veel garages via Bovag)? Dan kun je daar je klacht indienen. Radar zegt dat dit maar een klein bedrag kost.
 - **Teken niets** waarin je afziet van je wettelijke garantie. Radar zag in 2022 met een verborgen camera dat een van de tien bezochte handelaren dat vroeg. Slechts één van de tien vertelde uit zichzelf dat je recht hebt op de wettelijke garantie. Dat gaat over deze test, niet over alle handelaren.
 
 ## Van een particulier?
@@ -68,7 +68,7 @@ Dan is het **geen consumentenkoop**. Je hebt zelf een zwaardere plicht om te con
 - Rij **proef**, het liefst met iemand die er verstand van heeft.
 - Overweeg een **aankoopkeuring**.
 - Vraag naar onderhoud, schade en historie, en zet de antwoorden **op papier**. Wat is afgesproken, moet je kunnen bewijzen.
-- Check het kenteken bij de RDW.
+- Check het kenteken bij de [RDW](https://www.rdw.nl).
 
 ## Waarom OEPS!?
 

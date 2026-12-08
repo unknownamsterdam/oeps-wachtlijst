@@ -35,7 +35,7 @@ faq:
 
 ## What is the yellow letter?
 
-The CJIB sends about **eight million** traffic fines a year. About 85 out of 100 are paid on time.
+The [CJIB](https://www.cjib.nl) sends about **eight million** traffic fines a year. About 85 out of 100 are paid on time.
 
 For the rest, there used to be an increase straight away. Since **1 July 2026** a **free reminder** comes first. That is the yellow letter. The bottom half is yellow, so you don't overlook it.
 
@@ -58,7 +58,7 @@ According to the CJIB leaflet you can pay fines of € 75 or more in instalments
 
 ## Watch out for fake letters
 
-The yellow letter is easy to recognise, so fake ones are too. Don't scan a QR code without checking. Better log in on cjib.nl with DigiD and see whether your fine is really there.
+The yellow letter is easy to recognise, so fake ones are too. Don't scan a QR code without checking. Better log in on cjib.nl with [DigiD](https://www.digid.nl) and see whether your fine is really there.
 
 ## Why OEPS!?
 

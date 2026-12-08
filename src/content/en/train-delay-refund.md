@@ -43,7 +43,7 @@ You get between **half and the full amount** of your ticket, depending on how lo
 
 1. **Keep your ticket** until the claim is done.
 2. Fill in NS's **questionnaire**.
-3. Start the claim via **Mijn NS**. No account? Then use the form.
+3. Start the claim via **[Mijn NS](https://www.ns.nl/mijnns)**. No account? Then use the form.
 4. You get a **confirmation by email**. It usually takes a few days.
 
 Do it **usually within one month**. After **three months** or more, nothing is paid out.

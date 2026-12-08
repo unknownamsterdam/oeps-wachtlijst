@@ -44,7 +44,7 @@ Je kunt je gegevens gratis opvragen bij het BKR. Doe dat vóór je een lening of
 ## Staat er iets wat niet klopt, of wil je hem weg?
 
 1. **Vraag het aan de kredietverstrekker.** Alleen die kan een negatieve registratie laten verwijderen. Het Juridisch Loket heeft een voorbeeldbrief.
-2. **Weigert die?** Dan kun je binnen 3 maanden na de afwijzingsbrief een klacht indienen bij Kifid. Hun uitspraak is bindend.
+2. **Weigert die?** Dan kun je binnen 3 maanden na de afwijzingsbrief een klacht indienen bij [Kifid](https://www.kifid.nl). Hun uitspraak is bindend.
 3. **Of ga naar de rechter.** Dat moet binnen 6 weken na de afwijzing, en een kort geding vraagt om een advocaat.
 
 Bedrijven die tegen betaling beloven je registratie weg te halen, slagen daar volgens het Juridisch Loket niet altijd in. Probeer het eerst zelf.

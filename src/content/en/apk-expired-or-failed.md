@@ -31,7 +31,7 @@ faq:
 
 ## What happens if your APK has expired?
 
-Driving without an APK is **a punishable offence**. The police can fine you. And after **two months** the RDW (the Dutch vehicle authority) checks whether your car has been tested. If not, a fine can follow.
+Driving without an APK is **a punishable offence**. The police can fine you. And after **two months** the [RDW](https://www.rdw.nl) (the Dutch vehicle authority) checks whether your car has been tested. If not, a fine can follow.
 
 Have an accident with an expired APK? Then your insurer can decide that you weren't insured at that moment.
 

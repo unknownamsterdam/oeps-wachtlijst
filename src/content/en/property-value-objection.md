@@ -41,7 +41,7 @@ The WOZ value is the value your municipality gives your home. Tax depends on it.
 
 The value on your 2027 letter is about **1 January 2026**. That is called the valuation date. A price change after that date doesn't show yet.
 
-The Waarderingskamer expects an average rise of **5.5 to 7.5 percent** for homes (NL Times). That is an average. Your municipality sets the value of your home itself.
+The [Waarderingskamer](https://www.waarderingskamer.nl) expects an average rise of **5.5 to 7.5 percent** for homes (NL Times). That is an average. Your municipality sets the value of your home itself.
 
 ## How to object
 

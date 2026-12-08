@@ -57,7 +57,7 @@ An example the Consumentenbond gives: if the car stops (safely) driving within a
 ## What if the dealer won't help?
 
 - Report the problem **in writing** and give a deadline to fix it. The Dutch government recommends this too.
-- Is the dealer a member of the **Geschillencommissie** (many garages, via Bovag)? Then you can file your complaint there. Radar says this costs only a small amount.
+- Is the dealer a member of the **[Geschillencommissie](https://www.degeschillencommissie.nl)** (many garages, via Bovag)? Then you can file your complaint there. Radar says this costs only a small amount.
 - **Don't sign** anything in which you give up your legal warranty. In 2022 Radar saw with a hidden camera that one of the ten dealers visited asked for that. Only one in ten told them unprompted that they have a right to the legal warranty. That is about this test, not about all dealers.
 
 ## From a private person?
@@ -69,7 +69,7 @@ Then it is **not a consumer purchase**. You have a heavier duty to check the car
 - Take a **test drive**, preferably with someone who knows cars.
 - Consider a **pre-purchase inspection**.
 - Ask about maintenance, damage and history, and get the answers **in writing**. What was agreed, you have to be able to prove.
-- Check the number plate with the RDW.
+- Check the number plate with the [RDW](https://www.rdw.nl).
 
 ## Why OEPS!?
 

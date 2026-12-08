@@ -45,7 +45,7 @@ You can request your data from the BKR for free. Do it before you apply for a lo
 ## Is something wrong, or do you want it removed?
 
 1. **Ask the lender.** Only the lender can have a negative registration removed. The Juridisch Loket has a sample letter.
-2. **Refused?** Then you can file a complaint with Kifid within 3 months of the rejection letter. Their decision is binding.
+2. **Refused?** Then you can file a complaint with [Kifid](https://www.kifid.nl) within 3 months of the rejection letter. Their decision is binding.
 3. **Or go to court.** That must be within 6 weeks of the rejection, and a summary proceeding needs a lawyer.
 
 Companies that promise for a fee to remove your registration don't always succeed, according to the Juridisch Loket. Try it yourself first.

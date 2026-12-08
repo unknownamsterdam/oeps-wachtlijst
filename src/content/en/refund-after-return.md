@@ -39,4 +39,4 @@ Sounds simple. Yet in a large study by the Dutch Consumers' Association, more th
 
 1. **Find your proof.** The receipt or email from the pick-up point, with the tracking code. That shows you sent it back in time.
 2. **Email the shop.** Say you sent the product back on that date, and that the money must be back within 14 days. Give them a few days.
-3. **Still nothing?** Report it to ConsuWijzer, or to the disputes committee if the shop is a member. Paid by credit card or PayPal? Ask them if they can help too.
+3. **Still nothing?** Report it to [ConsuWijzer](https://www.consuwijzer.nl), or to the disputes committee if the shop is a member. Paid by credit card or PayPal? Ask them if they can help too.

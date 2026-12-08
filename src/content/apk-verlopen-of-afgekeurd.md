@@ -30,7 +30,7 @@ faq:
 
 ## Wat gebeurt er als je APK verlopen is?
 
-Rijden zonder APK is **strafbaar**. De politie kan je bekeuren. En na **twee maanden** controleert de RDW of je auto is gekeurd. Zo niet, dan kan een boete volgen.
+Rijden zonder APK is **strafbaar**. De politie kan je bekeuren. En na **twee maanden** controleert de [RDW](https://www.rdw.nl) of je auto is gekeurd. Zo niet, dan kan een boete volgen.
 
 Heb je een ongeluk met een verlopen APK? Dan kan je verzekeraar besluiten dat je op dat moment niet verzekerd was.
 

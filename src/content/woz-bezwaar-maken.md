@@ -40,7 +40,7 @@ De WOZ-waarde is de waarde die je gemeente aan je huis geeft. Er hangt belasting
 
 De waarde die in 2027 op je brief staat, gaat over **1 januari 2026**. Dat heet de waardepeildatum. Een prijsverandering daarna zie je dus nog niet terug.
 
-De Waarderingskamer verwacht voor woningen een gemiddelde stijging van **5,5 tot 7,5 procent** (NL Times). Dat is een gemiddelde. Jouw gemeente stelt de waarde van jouw huis zelf vast.
+De [Waarderingskamer](https://www.waarderingskamer.nl) verwacht voor woningen een gemiddelde stijging van **5,5 tot 7,5 procent** (NL Times). Dat is een gemiddelde. Jouw gemeente stelt de waarde van jouw huis zelf vast.
 
 ## Zo maak je bezwaar
 

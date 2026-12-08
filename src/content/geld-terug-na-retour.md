@@ -38,4 +38,4 @@ Klinkt simpel. Toch ging het in een groot onderzoek van de Consumentenbond bij r
 
 1. **Zoek je bewijs.** Het bonnetje of de mail van het pakketpunt, met de trackcode. Daarmee laat je zien dat je op tijd terugstuurde.
 2. **Mail de winkel.** Zeg dat je het product op die datum terugstuurde, en dat het geld binnen 14 dagen terug moet zijn. Geef ze een paar dagen.
-3. **Nog steeds niets?** Meld het bij ConsuWijzer, of bij de geschillencommissie als de winkel daarbij is aangesloten. Betaalde je met creditcard of PayPal? Vraag daar ook of ze kunnen helpen.
+3. **Nog steeds niets?** Meld het bij [ConsuWijzer](https://www.consuwijzer.nl), of bij de geschillencommissie als de winkel daarbij is aangesloten. Betaalde je met creditcard of PayPal? Vraag daar ook of ze kunnen helpen.

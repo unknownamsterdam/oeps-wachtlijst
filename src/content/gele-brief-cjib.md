@@ -34,7 +34,7 @@ faq:
 
 ## Wat is de gele brief?
 
-Het CJIB stuurt jaarlijks ongeveer **acht miljoen** verkeersboetes. Ongeveer 85 van de 100 worden op tijd betaald.
+Het [CJIB](https://www.cjib.nl) stuurt jaarlijks ongeveer **acht miljoen** verkeersboetes. Ongeveer 85 van de 100 worden op tijd betaald.
 
 Voor de rest was er tot voor kort meteen een verhoging. Sinds **1 juli 2026** komt er eerst een **gratis herinnering**. Dat is de gele brief. De onderste helft is geel, zodat je hem niet over het hoofd ziet.
 
@@ -57,7 +57,7 @@ Volgens de CJIB-folder kun je boetes van € 75 of meer in termijnen betalen. Kr
 
 ## Pas op voor nepbrieven
 
-De gele brief is makkelijk te herkennen, dus nepbrieven ook. Scan een QR-code niet zonder te controleren. Log liever in op cjib.nl met DigiD en kijk of je boete daar echt staat.
+De gele brief is makkelijk te herkennen, dus nepbrieven ook. Scan een QR-code niet zonder te controleren. Log liever in op cjib.nl met [DigiD](https://www.digid.nl) en kijk of je boete daar echt staat.
 
 ## Waarom OEPS!?
 

@@ -57,14 +57,14 @@ export const ONDERWERPEN = {
     naam: 'Auto',
     kort: 'APK en andere datums',
     en: { naam: 'Car', kort: 'MOT and other dates' },
-    kleur: 'mint',
+    kleur: 'hemel',
     plaatje: 'kalender',
   },
   reizen: {
     naam: 'Reizen',
     kort: 'Vertraging en geld terug',
     en: { naam: 'Travel', kort: 'Delays and getting money back' },
-    kleur: 'lila',
+    kleur: 'roze',
     plaatje: 'kalender',
   },
 };

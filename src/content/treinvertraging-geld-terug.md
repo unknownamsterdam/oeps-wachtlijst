@@ -42,7 +42,7 @@ Je krijgt tussen **de helft en het hele bedrag** van je ticket, afhankelijk van 
 
 1. **Bewaar je ticket** tot de aanvraag klaar is.
 2. Vul de **vragenlijst** van de NS in.
-3. Start de aanvraag via **Mijn NS**. Heb je geen account? Dan kan het via het formulier.
+3. Start de aanvraag via **[Mijn NS](https://www.ns.nl/mijnns)**. Heb je geen account? Dan kan het via het formulier.
 4. Je krijgt een **bevestiging per mail**. Het duurt meestal een paar dagen.
 
 Doe het **meestal binnen één maand**. Na **drie maanden** of langer wordt er niets meer uitbetaald.
