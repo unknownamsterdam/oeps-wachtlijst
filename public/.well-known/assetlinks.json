@@ -1,12 +1,17 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "app.oeps.android",
       "sha256_cert_fingerprints": [
         "F6:50:80:8D:8A:EA:86:37:0D:B2:59:BF:8C:3E:D7:DE:FA:3C:6C:9F:26:13:65:E1:5D:AD:4B:55:45:77:06:38",
-        "9C:9C:D9:16:4C:C8:75:33:50:C0:D3:79:92:8E:53:AA:75:0C:B5:53:1B:EF:CE:D7:43:B4:41:BF:07:D6:61:42"
+        "9C:9C:D9:16:4C:C8:75:33:50:C0:D3:79:92:8E:53:AA:75:0C:B5:53:1B:EF:CE:D7:43:B4:41:BF:07:D6:61:42",
+        "82:09:AD:9A:77:77:1C:07:6C:65:E4:9B:E9:64:1C:6B:C7:4B:D3:37:00:EE:C0:C4:24:14:CC:5C:9C:DF:21:F6",
+        "D5:F7:1D:21:05:9C:64:04:94:ED:15:F8:11:BF:83:2A:A2:86:9E:CC:27:EE:82:8C:A7:14:C5:46:08:46:6C:83"
       ]
     }
   }
