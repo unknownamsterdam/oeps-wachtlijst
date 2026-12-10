@@ -7,6 +7,7 @@ volgorde: 24
 kortAntwoord: "De gemiddelde zorgpremie voor 2027 is € 173,13 per maand. Dat is € 14,83 meer dan in 2026. Het verplichte eigen risico wordt € 400. Wil je overstappen? Zeg je oude verzekering uiterlijk 31 december 2026 op, of sluit vóór die datum een nieuwe af."
 misgaat: "De mail met je nieuwe premie komt in november. Je denkt: daar kijk ik later naar. Op 2 januari zit je er weer een heel jaar aan vast, ook als het goedkoper kon."
 oepsZin: "OEPS! houdt je vaste lasten bij, ook je verzekeringen. Wij raden geen verzekering aan. We zorgen alleen dat je de datum niet mist."
+stapOver: "https://www.awin1.com/cread.php?awinmid=107738&awinaffid=3166309&clickref=oeps-web"
 bijgewerkt: 2026-11-13
 bronnen:
   - naam: "Overstappen.nl — Zorgverzekering 2027"
