@@ -136,10 +136,10 @@ const schema = [
       {stappen.length > 0 && (<section class="tekst"><h2>{retour ? X.terug : X.opzeg}</h2><ol>{stappen.map((s) => <li>{retour && link && /bestelling|order/i.test(s) ? <a href={link} rel="noopener nofollow" target="_blank">{s}</a> : s}</li>)}</ol>{X.nlKnoppen && <p class="wet">{X.nlKnoppen}</p>}</section>)}
       {retour && LABEL_WINKELS.has(p.slug) && (
         <section class="labelblok">
-          <h2>{en ? 'Not free to send back? Make a label in a minute.' : 'Terugsturen niet gratis? Maak in een minuut een label.'}</h2>
+          <h2>{en ? 'Is sending back via the shop not free? Make a label with OEPS!' : 'Is terugsturen via de webshop niet gratis? Maak een label met OEPS!'}</h2>
           <p>{en
-            ? `With OEPS! you make a return label for PostNL, DPD or DHL in the app. OEPS! looks up the return address of ${p.naam} for you. You get the label in the app and by email, and you see the price before you pay.`
-            : `Met OEPS! maak je in de app een retourlabel voor PostNL, DPD of DHL. OEPS! zoekt het retouradres van ${p.naam} voor je op. Je krijgt het label in de app en per mail, en de prijs zie je voordat je betaalt.`}</p>
+            ? `With OEPS! you make a return label for PostNL, DPD or DHL in the app. OEPS! looks up the return address of ${p.naam} for you. You get the label in the app and by email, and you see what it costs before you pay.`
+            : `Met OEPS! maak je in de app een retourlabel voor PostNL, DPD of DHL. OEPS! zoekt het retouradres van ${p.naam} voor je op. Je krijgt het label in de app en per mail, en je ziet wat het kost voordat je betaalt.`}</p>
           <a class="knop" href={LABEL_LINK} rel="noopener">{en ? 'Make a label fast' : 'Snel een label maken'}</a>
           <p class="klein">{en ? 'You need a free OEPS! account. Log in or sign up on the next page.' : 'Je hebt een gratis OEPS!-account nodig. Inloggen of aanmelden doe je op de volgende pagina.'}</p>
         </section>
