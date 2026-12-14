@@ -8,6 +8,7 @@ nl: zorgverzekering-overstappen-2027
 kortAntwoord: "The average basic health insurance premium for 2027 is € 173.13 per month. That is € 14.83 more than in 2026. The compulsory deductible becomes € 400. Want to switch? Cancel your old insurance by 31 December 2026 at the latest, or take out a new one before that date."
 misgaat: "The email with your new premium arrives in November. You think: I'll look at it later. On 2 January you're stuck with it for another whole year, even if it could have been cheaper."
 oepsZin: "OEPS! keeps track of your fixed costs, including your insurance. We don't recommend any insurance. We just make sure you don't miss the date."
+stapOver: "https://www.awin1.com/cread.php?awinmid=107738&awinaffid=3166309&clickref=oeps-web"
 bijgewerkt: 2026-11-13
 bronnen:
   - naam: "Overstappen.nl — Health insurance 2027 (Dutch)"

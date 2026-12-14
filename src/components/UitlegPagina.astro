@@ -9,9 +9,9 @@ import { PAD, datum } from '../i18n.js';
 
 const { vraag, taal = 'nl' } = Astro.props;
 const X = {
-  nl: { kruimel: 'Hoe zit dat?', kruimelLabel: 'Kruimelpad', kort: 'Kort gezegd', misgaat: 'Oeps, hier gaat het mis', badge: 'Probeer gratis', blokKop: 'Weten is makkelijk. Onthouden niet.', faq: 'Vaak gevraagd',
+  nl: { kruimel: 'Hoe zit dat?', kruimelLabel: 'Kruimelpad', kort: 'Kort gezegd', misgaat: 'Oeps, hier gaat het mis', badge: 'Probeer gratis', stapOver: 'Stap over', advertentie: 'Advertentie: OEPS! kan een vergoeding krijgen als je via deze knop overstapt.', blokKop: 'Weten is makkelijk. Onthouden niet.', faq: 'Vaak gevraagd',
     door: 'Geschreven door Joël van OEPS! · Bijgewerkt op', gecheckt: 'Gecheckt bij:', advies: 'Dit is algemene uitleg, geen juridisch advies. Twijfel je? Kijk dan bij ACM ConsuWijzer of vraag het Juridisch Loket.', meer: 'Ook handig om te weten' },
-  en: { kruimel: 'Know your rights', kruimelLabel: 'Breadcrumb', kort: 'In short', misgaat: 'Oeps, this is where it goes wrong', badge: 'Try it free', blokKop: 'Knowing is easy. Remembering isn’t.', faq: 'Often asked',
+  en: { kruimel: 'Know your rights', kruimelLabel: 'Breadcrumb', kort: 'In short', misgaat: 'Oeps, this is where it goes wrong', badge: 'Try it free', stapOver: 'Switch now', advertentie: 'Advert: OEPS! may earn a commission if you switch through this button.', blokKop: 'Knowing is easy. Remembering isn’t.', faq: 'Often asked',
     door: 'Written by Joël from OEPS! · Updated on', gecheckt: 'Checked with:', advies: 'This is a general explanation of Dutch consumer rules, not legal advice. In doubt? Check ACM ConsuWijzer or ask the Juridisch Loket (Legal Services Counter).', meer: 'Also good to know' },
 }[taal];
 const onderwerp = onderwerpIn(ONDERWERPEN[vraag.onderwerp], taal);
@@ -86,7 +86,11 @@ const schema = [
           <h2>{X.blokKop}</h2>
           <p>{vraag.oepsZin}</p>
         </div>
-        <Wachtlijst compact bron={vraag.slug} taal={taal} />
+        <div class="acties">
+          <Wachtlijst compact bron={vraag.slug} taal={taal} />
+          {vraag.stapOver && <a class="knop stap" href={vraag.stapOver} target="_blank" rel="sponsored nofollow noopener">{X.stapOver}</a>}
+        </div>
+        {vraag.stapOver && <p class="adv">{X.advertentie}</p>}
       </aside>
 
       {vraag.faq?.length > 0 && (
@@ -155,6 +159,13 @@ const schema = [
   .oeps-blok{margin:28px 0 0;background:var(--marine);color:var(--wit);border-radius:var(--rond);padding:26px;display:grid;gap:18px}
   .oeps-blok h2{color:var(--wit);margin:10px 0 6px}
   .oeps-blok p{color:#d6dbe5}
+  .acties{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .acties :global(.aanmeld){margin:0}
+  .oeps-blok :global(.knop-aanmeld){background:var(--geel);color:var(--marine)}
+  .oeps-blok :global(.knop-aanmeld:hover){background:#ffdd66}
+  .oeps-blok .stap{background:transparent;color:var(--wit);border:3px solid var(--wit);padding:12px 22px;font-size:18px}
+  .oeps-blok .stap:hover{background:var(--wit);color:var(--marine)}
+  .oeps-blok .adv{font-size:13px;color:#aab3c5;margin:0}
   .badge{display:inline-block;background:var(--geel);color:var(--marine);font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px}
   .oeps-blok :global(label){color:var(--wit)}
   .oeps-blok :global(.klein){color:#aab3c5}
