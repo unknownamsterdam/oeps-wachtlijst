@@ -57,3 +57,12 @@ const CATEGORIE_VAN = {
   sportdirect: 'kleding', 'jack-en-jones': 'kleding', 'vero-moda': 'mode', 'ici-paris-xl': 'mode', 'dille-en-kamille': 'baby',
 };
 export const categorieVan = (slug) => (CATEGORIE_VAN[slug] ? { key: CATEGORIE_VAN[slug], ...CATEGORIE[CATEGORIE_VAN[slug]] } : null);
+
+// 14 dec (Joël): op retourpagina's waar terugsturen niet standaard gratis is komt de knop "Snel een label maken" (zending/retour in de app).
+// Bron: veld retour.kosten in gids.json (14-12-2026) plus de feiten uit KLIK (Zara afleverpunt, My Jewellery per post). Winkels met gratis terugsturen
+// of zonder bevestigde kosten staan er bewust niet in. Nieuwe winkel met kosten = hier de slug toevoegen.
+export const LABEL_WINKELS = new Set([
+  'wehkamp', 'amazon-nl', 'ikea', 'shein', 'uniqlo', 'nike', 'temu', 'action', 'kwantum', 'leen-bakker', 'praxis', 'hunkemoller', 'scapino',
+  'vinted', 'dyson', 'bijou-brigitte', 'zeeman', 'bever', 'wibra', 'vero-moda', 'zara', 'my-jewellery',
+]);
+export const LABEL_LINK = 'https://oeps.app/inloggen#zending';

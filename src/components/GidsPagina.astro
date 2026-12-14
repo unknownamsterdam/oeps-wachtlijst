@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import Plaatje from './Plaatje.astro';
 import Wachtlijst from './Wachtlijst.astro';
 import { SITE } from '../data/site.js';
-import { RETOUR, OPZEGGEN, VIA, MANIER, RETOUR_EN, OPZEGGEN_EN, VIA_EN, MANIER_EN, gidsPad, heeftEngels, categorieVan, KLIK } from '../data/gids.js';
+import { RETOUR, OPZEGGEN, VIA, MANIER, RETOUR_EN, OPZEGGEN_EN, VIA_EN, MANIER_EN, gidsPad, heeftEngels, categorieVan, KLIK, LABEL_WINKELS, LABEL_LINK } from '../data/gids.js';
 import { GARANTIE } from '../data/garantie.js';
 import { PAD, TEKST, datum } from '../i18n.js';
 
@@ -134,6 +134,16 @@ const schema = [
     <div class="wrap smal">
       <div class="kort"><span class="kort-label">{T.kortGezegd}</span><p>{kort}</p><p class="gecontroleerd">{T.gecontroleerdOp} {gecontroleerd}{p.bron && <> · {T.bron}: <a href={p.bron} rel="noopener nofollow" target="_blank">{T.siteVan(p.naam)}</a></>}</p></div>
       {stappen.length > 0 && (<section class="tekst"><h2>{retour ? X.terug : X.opzeg}</h2><ol>{stappen.map((s) => <li>{retour && link && /bestelling|order/i.test(s) ? <a href={link} rel="noopener nofollow" target="_blank">{s}</a> : s}</li>)}</ol>{X.nlKnoppen && <p class="wet">{X.nlKnoppen}</p>}</section>)}
+      {retour && LABEL_WINKELS.has(p.slug) && (
+        <section class="labelblok">
+          <h2>{en ? 'Not free to send back? Make a label in a minute.' : 'Terugsturen niet gratis? Maak in een minuut een label.'}</h2>
+          <p>{en
+            ? `With OEPS! you make a return label without a printer: a QR code for PostNL, DPD or DHL. OEPS! looks up the return address of ${p.naam} for you. You see the price before you pay.`
+            : `Met OEPS! maak je een retourlabel zonder printer: een QR-code voor PostNL, DPD of DHL. OEPS! zoekt het retouradres van ${p.naam} voor je op. De prijs zie je voordat je betaalt.`}</p>
+          <a class="knop" href={LABEL_LINK} rel="noopener">{en ? 'Make a label fast' : 'Snel een label maken'}</a>
+          <p class="klein">{en ? 'You need a free OEPS! account. Log in or sign up on the next page.' : 'Je hebt een gratis OEPS!-account nodig. Inloggen of aanmelden doe je op de volgende pagina.'}</p>
+        </section>
+      )}
       {retour && r.manieren?.length > 0 && (<section class="tekst"><h2>{X.manieren}</h2><ul>{r.manieren.map((m) => <li>{X.manier[m] || m}</li>)}</ul></section>)}
       {retour && termijn && <p class="naar"><a href={PAD[taal].checker}>{en ? `Work out your last return day at ${p.naam} ›` : `Reken je laatste retourdag bij ${p.naam} uit ›`}</a></p>}
       {retour && GARANTIE.some((x) => x.slug === p.slug) && <p class="naar"><a href={garantiePad}>{X.naarGarantie}</a></p>}
@@ -172,6 +182,10 @@ const schema = [
   .kort-label{position:absolute;top:-14px;left:20px;background:var(--geel);font-weight:800;font-stretch:112%;font-size:14px;padding:3px 12px;border-radius:999px;border:3px solid var(--marine)}
   .kort p{font-size:20px;line-height:1.45;font-weight:600}
   .tekst{margin-top:32px;font-size:18px}
+  .labelblok{margin-top:32px;background:var(--geel);border-radius:var(--rond);padding:24px;display:grid;gap:12px;justify-items:start}
+  .labelblok h2{margin:0;font-size:24px}
+  .labelblok p{margin:0;font-size:18px}
+  .labelblok .klein{font-size:14px;color:var(--marine)}
   .tekst h2{margin:0 0 12px}
   .tekst ol,.tekst ul{margin:12px 0;padding-left:0;list-style:none;display:grid;gap:10px}
   .tekst li{background:var(--wit);border-radius:14px;padding:12px 16px 12px 48px;position:relative}
