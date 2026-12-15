@@ -22,6 +22,8 @@ export const SITE = {
   // 3 dec 2026: link naar de app in Google Play. Leeg = de Play-knop en de Android-balk staan uit.
   // Pas invullen als Google de app heeft goedgekeurd (Joël zegt "live").
   play: 'https://play.google.com/store/apps/details?id=app.oeps.android',
+  // 15 dec 2026 (Joël): de pop-up "We zijn nu beschikbaar in de Play Store" gaat pas aan vanaf maandag 21 dec 2026 (00:00, NL-tijd).
+  appmeldingVanaf: '2026-12-21T00:00:00+01:00',
 };
 
 // De vier onderwerpen van "Hoe zit dat?" (en: de Engelse naam, 22 okt). Ze volgen de onderdelen van de app,

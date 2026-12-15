@@ -312,7 +312,7 @@ import Cookies from '../components/Cookies.astro';
 )}
 
 
-<aside class="appmelding" id="appmelding" hidden role="dialog" aria-label={taal === 'en' ? 'OEPS! is on Google Play' : 'OEPS! staat in Google Play'}>
+<aside class="appmelding" id="appmelding" data-vanaf={SITE.appmeldingVanaf} hidden role="dialog" aria-label={taal === 'en' ? 'OEPS! is on Google Play' : 'OEPS! staat in Google Play'}>
   <button type="button" class="appmelding-dicht" aria-label={taal === 'en' ? 'Close' : 'Sluiten'}>×</button>
   <b>{taal === 'en' ? 'We are now on Google Play' : 'We zijn nu beschikbaar in de Play Store'}</b>
   <a href={SITE.play} target="_blank" rel="noopener" class="appmelding-badge"><img src={taal === 'en' ? '/google-play-en.png' : '/google-play-nl.png'} alt={taal === 'en' ? 'Get it on Google Play' : 'Ontdek het op Google Play'} width="160" height="62"></a>
@@ -322,6 +322,8 @@ import Cookies from '../components/Cookies.astro';
   (function () {
     var el = document.getElementById('appmelding'); if (!el) return;
     var K = 'oeps-appmelding-dicht';
+    var vanaf = Date.parse(el.getAttribute('data-vanaf') || '');
+    if (vanaf && Date.now() < vanaf) return;
     try { if (localStorage.getItem(K) === '1') return; } catch (e) {}
     function sluit() { el.hidden = true; document.body.classList.remove('appmelding-open'); try { localStorage.setItem(K, '1'); } catch (e) {} }
     el.querySelector('.appmelding-dicht').addEventListener('click', sluit);
