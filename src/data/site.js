@@ -13,7 +13,7 @@ export const SITE = {
   facebook: 'https://www.facebook.com/profile.php?id=61594785122050',
   // Fase van het product. Zet op 'live' zodra de app beschikbaar is:
   // dan veranderen knoppen en teksten van "wachtlijst" naar "probeer OEPS!".
-  fase: 'wachtlijst',
+  fase: 'live',
   // Google Analytics 4 (Metings-ID, begint met G-). Leeg = geen meting en geen cookiemelding.
   // GA4 laadt pas nadat een bezoeker op "Prima" heeft geklikt.
   ga4: 'G-ZT7YKY4KFQ',
@@ -21,7 +21,7 @@ export const SITE = {
   awin: '3166309',
   // 3 dec 2026: link naar de app in Google Play. Leeg = de Play-knop en de Android-balk staan uit.
   // Pas invullen als Google de app heeft goedgekeurd (Joël zegt "live").
-  play: '',
+  play: 'https://play.google.com/store/apps/details?id=app.oeps.android',
 };
 
 // De vier onderwerpen van "Hoe zit dat?" (en: de Engelse naam, 22 okt). Ze volgen de onderdelen van de app,

@@ -210,6 +210,8 @@ import Cookies from '../components/Cookies.astro';
   }
   /* 15 okt (Joël): op de telefoon viel "Start gratis" er rechts af. Smal: logo, Inloggen en de knop op één rij;
      "Hoe zit dat?" staat dan op de homepage en in de footer. */
+  .app-kort{display:none}
+  @media (max-width:800px){.app-lang{display:none}.app-kort{display:inline}}
   @media (max-width:560px){
     .menu a.alleen-breed{display:none}
     .menu .knop-klein{padding:10px 16px;font-weight:700}
@@ -234,9 +236,8 @@ import Cookies from '../components/Cookies.astro';
     <nav class="menu" aria-label={T.menu}>
       <a href={P.uitleg} class="alleen-breed" aria-current={pad.startsWith(P.uitleg) ? 'page' : undefined}>{T.uitleg}</a>
       <a href={naarAnder} class="taal js-taal" hreflang={ander} lang={ander} data-taal={ander} aria-label={T.taalKnopLabel} title={T.taalNaam}>{T.taalKnop}</a>
-      {SITE.fase === 'live'
-        ? <a href="/inloggen" class="knop-klein">{T.inloggen}</a>
-        : <><a href="/inloggen" class="inlog">{T.inloggen}</a><a href={P.aanmelden} class="knop-klein">{T.start}</a></>}
+      <a href="/inloggen" class="inlog">{T.inloggen}</a>
+      <a href={SITE.play} class="knop-klein" target="_blank" rel="noopener">{pad === P.home ? <><span class="app-lang">{taal === 'en' ? 'Get our app now, we are live' : 'Download nu onze app, we zijn live'}</span><span class="app-kort">{taal === 'en' ? 'Get the app' : 'Download app'}</span></> : (taal === 'en' ? 'Get the app' : 'Download de app')}</a>
     </nav>
   </div>
 </header>
@@ -277,7 +278,7 @@ import Cookies from '../components/Cookies.astro';
       <div>
         <b>OEPS!</b>
         <ul>
-          <li><a href={P.aanmelden}>{T.aanmelden}</a></li>
+          <li><a href={SITE.play} target="_blank" rel="noopener">{taal === 'en' ? 'Get the app' : 'Download de app'}</a></li>
           <li><a href={`mailto:${SITE.mail}`}>{SITE.mail}</a></li>
           <li><a href={P.privacy}>{T.privacy}</a></li>
           <li><a href={P.voorwaarden}>{T.voorwaarden}</a></li>

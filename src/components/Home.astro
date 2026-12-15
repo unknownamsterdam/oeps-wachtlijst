@@ -98,10 +98,9 @@ const andere = taal === 'en' ? PAD.nl.home : PAD.en.home;
       {SITE.play && (
         <div class="play">
           <a href={SITE.play} class="play-knop" target="_blank" rel="noopener"><img src={taal === 'en' ? '/google-play-en.png' : '/google-play-nl.png'} alt={taal === 'en' ? 'Get it on Google Play' : 'Ontdek het op Google Play'} width="200" height="77"></a>
-          <span class="play-uitleg">{taal === 'en' ? 'Android? Get the app. iPhone? Sign up below and use OEPS! in your browser.' : 'Android? Download de app. iPhone? Meld je hieronder aan en gebruik OEPS! in je browser.'}</span>
+          <span class="play-uitleg">{taal === 'en' ? 'Now for Android. iPhone? ' : 'Nu voor Android. iPhone? '}<a href="/inloggen">{taal === 'en' ? 'Use OEPS! in your browser.' : 'Gebruik OEPS! in je browser.'}</a></span>
         </div>
       )}
-      <Wachtlijst taal={taal} />
     </div>
 
     <Animatie taal={taal} />

@@ -8,16 +8,13 @@ const { tekst = T.balkTekst, bron = '' } = Astro.props;
 ---
 <div class="appbalk" id="appbalk" hidden role="region" aria-label={T.balkLabel}>
   <span class="appbalk-tekst">{tekst}</span>
-  <a class="appbalk-knop" href={PAD[taal].aanmelden} data-play={SITE.play} data-playtekst={taal === 'en' ? 'Get the app' : 'Download de app'}>{T.start}</a>
+  <a class="appbalk-knop" href={SITE.play} target="_blank" rel="noopener">{taal === 'en' ? 'Get the app' : 'Download de app'}</a>
   <button type="button" class="appbalk-dicht" aria-label={T.sluiten}>×</button>
 </div>
 <script>
   (function () {
     var balk = document.getElementById('appbalk');
     if (!balk) return;
-    // 3 dec: op Android naar de app in Google Play (alleen als SITE.play is ingevuld).
-    var knop = balk.querySelector('.appbalk-knop');
-    if (knop && knop.dataset.play && /Android/i.test(navigator.userAgent)) { knop.href = knop.dataset.play; knop.textContent = knop.dataset.playtekst; knop.target = '_blank'; knop.rel = 'noopener'; }
     var SLEUTEL = 'oeps-appbalk-dicht';
     var dicht = false;
     try { dicht = sessionStorage.getItem(SLEUTEL) === '1'; } catch (e) {}

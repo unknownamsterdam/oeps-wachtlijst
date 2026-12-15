@@ -180,7 +180,7 @@ const meer = en ? GARANTIE_EN : GARANTIE;
 
       <section class="tekst"><h2>{X.aanpakKop}</h2><ol>{stappen.map((s) => <li>{s}</li>)}</ol></section>
 
-      <p class="tip"><b>{X.tip1Kop}</b> {X.tip1} <a href={PAD[taal].aanmelden}>{en ? 'Start free' : 'Start gratis'} ›</a></p>
+      <p class="tip"><b>{X.tip1Kop}</b> {X.tip1} <a href={SITE.play} target="_blank" rel="noopener">{en ? 'Get the app' : 'Download de app'} ›</a></p>
 
       <section class="tekst"><h2>{X.bewijsKop}</h2>
         <ul>
@@ -194,7 +194,7 @@ const meer = en ? GARANTIE_EN : GARANTIE;
         <button type="button" class="kopieer" data-doel="mailtekst" data-klaar={X.gekopieerd}>{X.kopieer}</button>
         <div class="mailbox" id="mailtekst">{mail}</div></section>
 
-      <p class="tip tip-app"><b>{X.tip2Kop}</b> {X.tip2} <a href={PAD[taal].aanmelden}>{en ? 'Start free' : 'Start gratis'} ›</a></p>
+      <p class="tip tip-app"><b>{X.tip2Kop}</b> {X.tip2} <a href={SITE.play} target="_blank" rel="noopener">{en ? 'Get the app' : 'Download de app'} ›</a></p>
 
       <section class="tekst"><h2>{X.hulpKop}</h2>
         <ul class="wegwijs">
