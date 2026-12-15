@@ -27,7 +27,7 @@ const { tekst = T.balkTekst, bron = '' } = Astro.props;
       var koekje = document.getElementById('koekje');
       var koekjeZichtbaar = koekje && !koekje.hidden;
       var genoegGescrold = window.scrollY > 700;
-      balk.hidden = dicht || blokZichtbaar || koekjeZichtbaar || !genoegGescrold;
+      balk.hidden = dicht || blokZichtbaar || koekjeZichtbaar || !genoegGescrold || document.body.classList.contains('appmelding-open');
     }
     window.addEventListener('scroll', werkBij, { passive: true });
     document.addEventListener('click', function () { setTimeout(werkBij, 50); });

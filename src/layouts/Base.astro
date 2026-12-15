@@ -175,6 +175,14 @@ import Cookies from '../components/Cookies.astro';
   mark{background:linear-gradient(transparent 55%,var(--geel) 55%);color:inherit;padding:0 2px}
 
   /* Footer */
+  .appmelding{position:fixed;right:20px;bottom:20px;z-index:25;width:230px;background:var(--wit);color:var(--marine);border-radius:18px;padding:16px 16px 14px;box-shadow:0 10px 30px rgba(20,33,61,.22);display:grid;gap:10px;justify-items:start;animation:appin .35s ease-out}
+  .appmelding[hidden]{display:none}
+  .appmelding b{font-size:16px;line-height:1.25;padding-right:18px}
+  .appmelding-badge img{display:block;width:160px;height:auto}
+  .appmelding-web{font-size:14px;color:var(--marine)}
+  .appmelding-dicht{position:absolute;top:6px;right:8px;background:transparent;border:0;font-size:22px;line-height:1;color:#7b8498;cursor:pointer;padding:4px 6px}
+  @keyframes appin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @media (max-width:560px){.appmelding{left:14px;right:14px;bottom:14px;width:auto}}
   .voet{margin-top:72px;background:var(--marine);color:#d6dbe5;padding:44px 0 36px;font-size:15px}
   .voet .kolommen{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
   .voet b{display:block;color:var(--wit);font-stretch:112%;margin-bottom:10px}
@@ -212,8 +220,6 @@ import Cookies from '../components/Cookies.astro';
   }
   /* 15 okt (Joël): op de telefoon viel "Start gratis" er rechts af. Smal: logo, Inloggen en de knop op één rij;
      "Hoe zit dat?" staat dan op de homepage en in de footer. */
-  .app-kort{display:none}
-  @media (max-width:800px){.app-lang{display:none}.app-kort{display:inline}}
   @media (max-width:560px){
     .menu a.alleen-breed{display:none}
     .menu .knop-klein{padding:10px 16px;font-weight:700}
@@ -239,7 +245,7 @@ import Cookies from '../components/Cookies.astro';
       <a href={P.uitleg} class="alleen-breed" aria-current={pad.startsWith(P.uitleg) ? 'page' : undefined}>{T.uitleg}</a>
       <a href={naarAnder} class="taal js-taal" hreflang={ander} lang={ander} data-taal={ander} aria-label={T.taalKnopLabel} title={T.taalNaam}>{T.taalKnop}</a>
       <a href="/inloggen" class="inlog">{T.inloggen}</a>
-      <a href={SITE.play} class="knop-klein" target="_blank" rel="noopener">{pad === P.home ? <><span class="app-lang">{taal === 'en' ? 'Get our app now, we are live' : 'Download nu onze app, we zijn live'}</span><span class="app-kort">{taal === 'en' ? 'Get the app' : 'Download app'}</span></> : (taal === 'en' ? 'Get the app' : 'Download de app')}</a>
+      <a href={SITE.play} class="knop-klein" target="_blank" rel="noopener">{taal === 'en' ? 'Get the app' : 'Download app'}</a>
     </nav>
   </div>
 </header>
@@ -301,6 +307,28 @@ import Cookies from '../components/Cookies.astro';
   </dialog>
 )}
 
+
+<aside class="appmelding" id="appmelding" hidden role="dialog" aria-label={taal === 'en' ? 'OEPS! is on Google Play' : 'OEPS! staat in Google Play'}>
+  <button type="button" class="appmelding-dicht" aria-label={taal === 'en' ? 'Close' : 'Sluiten'}>×</button>
+  <b>{taal === 'en' ? 'We are now on Google Play' : 'We zijn nu beschikbaar in de Play Store'}</b>
+  <a href={SITE.play} target="_blank" rel="noopener" class="appmelding-badge"><img src={taal === 'en' ? '/google-play-en.png' : '/google-play-nl.png'} alt={taal === 'en' ? 'Get it on Google Play' : 'Ontdek het op Google Play'} width="160" height="62"></a>
+  <a href="/inloggen" class="appmelding-web">{taal === 'en' ? 'Or use OEPS! as a web app' : 'Of gebruik OEPS! als webapp'}</a>
+</aside>
+<script is:inline>
+  (function () {
+    var el = document.getElementById('appmelding'); if (!el) return;
+    var K = 'oeps-appmelding-dicht';
+    try { if (localStorage.getItem(K) === '1') return; } catch (e) {}
+    function sluit() { el.hidden = true; document.body.classList.remove('appmelding-open'); try { localStorage.setItem(K, '1'); } catch (e) {} }
+    el.querySelector('.appmelding-dicht').addEventListener('click', sluit);
+    el.querySelector('.appmelding-badge').addEventListener('click', sluit);
+    setTimeout(function tonen() {
+      var koekje = document.getElementById('koekje');
+      if (koekje && !koekje.hidden) { setTimeout(tonen, 1500); return; }
+      el.hidden = false; document.body.classList.add('appmelding-open');
+    }, 5000);
+  })();
+</script>
 <script is:inline define:vars={{ taal }}>
   (function(){
     // 22 okt: taal onthouden voor het inlogscherm van de app (zelfde adres, app.js leest 'oeps-taal').
