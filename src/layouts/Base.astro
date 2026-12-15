@@ -236,11 +236,6 @@ import Cookies from '../components/Cookies.astro';
 </style>
 </head>
 <body>
-{taal === 'nl' && (
-  <div class="taalhint" id="taalhint" hidden lang="en">
-    <div class="wrap"><span>This page is also available in English.</span> <a href={naarAnder} hreflang="en" class="js-taal" data-taal="en">Read in English ›</a><button type="button" class="taalhint-dicht" aria-label="Close">×</button></div>
-  </div>
-)}
 <header class="kop">
   <div class="wrap">
     <a href={P.home} class="logo" aria-label="OEPS! home">OEPS<span>!</span></a>
