@@ -56,6 +56,8 @@ const taalVeld = en
           <button type="submit">{T.start}</button>
         </div>
         <Fragment set:html={taalVeld} />
+        <details class="codeveld"><summary>{T.codeVraag}</summary><input type="text" name="makerscode" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder={T.codeVb} aria-label={T.codeVraag}></details>
+
       </>
     ) : (
       <>
@@ -74,6 +76,8 @@ const taalVeld = en
         <input type="text" name="vergeet-anders" class="js-anders" maxlength="200" placeholder={T.vergeetAnders} hidden>
 
         <input type="hidden" name="bedrag-per-maand" value="">
+
+        <details class="codeveld"><summary>{T.codeVraag}</summary><input type="text" name="makerscode" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder={T.codeVb} aria-label={T.codeVraag}></details>
 
         <Fragment set:html={taalVeld} />
 

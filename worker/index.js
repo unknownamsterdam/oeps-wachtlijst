@@ -25,6 +25,9 @@ export async function aanmelden(request, env) {
     VERGEET: vergeet === 'Iets anders' && anders ? `Iets anders: ${anders}` : vergeet,
     BEDRAG: String(f.get('bedrag-per-maand') || ''),
   };
+  // 20 dec: makerscode (bijv. LAURA). De mail-worker zoekt de maker erbij en zet die als bron.
+  const code = String(f.get('makerscode') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+  if (code) velden.CODE = code;
 
   let uitslag = { inBrevo: false, gemeld: false };
   try {

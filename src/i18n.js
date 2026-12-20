@@ -34,7 +34,7 @@ export const TEKST = {
     opgezocht: (n) => `Opgezocht op de site van ${n}`, bijgewerktOp: 'Bijgewerkt op',
     kloptNiet: 'Klopt er iets niet meer? Mail', kloptNiet2: (n) => `dan passen we het aan. Voorwaarden kunnen veranderen; check bij twijfel de site van ${n}.`,
     // formulier
-    naam: 'Hoe heet je?', naamVb: 'Bijv. Sanne de Vries', email: 'Je e-mailadres', emailVb: 'jij@voorbeeld.nl',
+    codeVraag: 'Kreeg je een code van iemand?', codeVb: 'Bijv. LAURA', naam: 'Hoe heet je?', naamVb: 'Bijv. Sanne de Vries', email: 'Je e-mailadres', emailVb: 'jij@voorbeeld.nl',
     vergeet: 'Wat vergeet jij het vaakst?', kies: 'Kies er één', vergeetAnders: 'Wat vergeet jij? Vertel het ons',
     bedrag: 'Wat heb je ervoor over als OEPS! dit voor je regelt?', kiesBedrag: 'Kies een bedrag',
     formKlein: 'Gratis. Je krijgt meteen een inloglink in je mail.',
@@ -57,7 +57,7 @@ export const TEKST = {
     veelgesteld: 'Frequently asked questions', binnenkort: 'Free to try',
     opgezocht: (n) => `Looked up on ${n}'s website`, bijgewerktOp: 'Updated on',
     kloptNiet: 'Something no longer right? Email', kloptNiet2: (n) => `and we'll fix it. Terms can change; if in doubt, check ${n}'s website.`,
-    naam: "What's your name?", naamVb: 'E.g. Sam Jansen', email: 'Your email address', emailVb: 'you@example.com',
+    codeVraag: 'Did someone give you a code?', codeVb: 'E.g. LAURA', naam: "What's your name?", naamVb: 'E.g. Sam Jansen', email: 'Your email address', emailVb: 'you@example.com',
     vergeet: 'What do you forget most often?', kies: 'Pick one', vergeetAnders: 'What do you forget? Tell us',
     bedrag: 'What would it be worth to you if OEPS! took care of this?', kiesBedrag: 'Pick an amount',
     formKlein: "Free. You'll get a login link in your inbox right away.",
