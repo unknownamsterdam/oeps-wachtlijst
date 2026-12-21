@@ -75,7 +75,7 @@ const schema = [
       <section class="tekst"><h2>{X.hoeLang}</h2><ul>{g.duur.map((x) => <li>{x}</li>)}</ul></section>
       <section class="tekst"><h2>{X.claim}</h2><ol>{g.stappen.map((x) => <li>{x}</li>)}</ol>{X.nlKnoppen && <p class="wet">{X.nlKnoppen}</p>}</section>
       <section class="tekst"><h2>{X.nodig}</h2><ul>{g.nodig.map((x) => <li>{x}</li>)}</ul></section>
-      <p class="tip"><b>{X.tipKop}</b> {X.tip} <a href={PAD[taal].aanmelden}>{T.start} ›</a></p>
+      <p class="tip"><b>{X.tipKop}</b> {X.tip} <a href={SITE.play} target="_blank" rel="noopener">{en ? 'Get the app' : 'Download de app'} ›</a></p>
       <section class="tekst"><h2>{X.niet}</h2><ul>{g.niet.map((x) => <li>{x}</li>)}</ul></section>
       {g.letop.length > 0 && (<section class="tekst"><h2>{X.letop}</h2><ul>{g.letop.map((x) => <li>{x}</li>)}</ul></section>)}
       <section class="tekst"><h2>{X.wet}</h2><ul>{wet.map((x) => <li>{x}</li>)}</ul><p class="wet">{en ? 'Source' : 'Bron'}: <a href={WET_BRON} rel="noopener nofollow" target="_blank">{X.wetBron}</a></p></section>

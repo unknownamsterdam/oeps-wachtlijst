@@ -9,6 +9,7 @@
 // blijven in het Nederlands naar Brevo gaan (value), zodat alle aanmeldingen in één taal staan; alleen wat je ziet is Engels.
 import { SITE } from '../data/site.js';
 import { taalVan, TEKST, PAD } from '../i18n.js';
+import { appKnopTekst } from '../data/appknoppen.js';
 const { compact = false, bron = 'direct', taal = taalVan(Astro.url.pathname), pop = false } = Astro.props;
 const T = TEKST[taal];
 const en = taal === 'en';
@@ -32,9 +33,7 @@ const taalVeld = en
 ---
 {!pop ? (
 <div class={compact ? 'aanmeld aanmeld--knop aanmeld--compact' : 'aanmeld aanmeld--knop'} id="aanmelden">
-  <button type="button" class="knop knop-aanmeld js-open-aanmeld" data-bron={bron}>{T.start}</button>
-  <div class="bedankt bedankt--binnen"><b>{T.binnenKop}</b>{T.binnenTekst}</div>
-  <div class="bedankt bedankt--lijst"><b>{T.lijstKop}</b>{T.lijstTekst}</div>
+  <a class="knop knop-aanmeld" href={SITE.play} target="_blank" rel="noopener" data-bron={bron}>{appKnopTekst(bron, taal)}</a>
 </div>
 ) : (
 <div class="aanmeld aanmeld--pop">
