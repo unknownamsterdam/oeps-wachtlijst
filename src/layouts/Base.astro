@@ -52,6 +52,7 @@ const basisSchema = {
   ],
 };
 import Cookies from '../components/Cookies.astro';
+import PlayBalk from '../components/PlayBalk.astro';
 ---
 <!doctype html>
 <html lang={taal}>
@@ -239,6 +240,7 @@ import Cookies from '../components/Cookies.astro';
 </style>
 </head>
 <body>
+<PlayBalk taal={taal} />
 <header class="kop">
   <div class="wrap">
     <a href={P.home} class="logo" aria-label="OEPS! home">OEPS<span>!</span></a>

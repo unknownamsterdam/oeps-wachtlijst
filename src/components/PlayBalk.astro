@@ -1,0 +1,50 @@
+---
+// 22 dec 2026 (Joël): balk bovenaan voor Android-telefoons, met app-icoon en knop naar Google Play.
+// Alleen op Android in de browser (niet in de app zelf, niet op iPhone of computer). Na sluiten 14 dagen weg.
+// Is de balk er (of net weggeklikt), dan komen de pop-up en de balk onderin niet ook nog: één vraag per bezoek is genoeg.
+// Geen sterren: die pas tonen als er echte beoordelingen in Google Play staan.
+import { SITE } from '../data/site.js';
+const { taal = 'nl' } = Astro.props;
+const en = taal === 'en';
+const link = SITE.play + '&referrer=' + encodeURIComponent('utm_source=oeps.app&utm_medium=balk-boven');
+---
+{SITE.play && (
+  <aside class="playbalk" id="playbalk" hidden aria-label={en ? 'OEPS! app on Google Play' : 'OEPS! app in Google Play'}>
+    <button type="button" class="playbalk-dicht" aria-label={en ? 'Close' : 'Sluiten'}>×</button>
+    <img src="/apple-touch-icon.png" alt="" width="48" height="48">
+    <div class="playbalk-tekst">
+      <b>OEPS!</b>
+      <span>{en ? 'No more oops' : 'Nooit meer oeps'}</span>
+      <small>{en ? 'Free on Google Play' : 'Gratis in Google Play'}</small>
+    </div>
+    <a href={link} class="playbalk-knop" target="_blank" rel="noopener">{en ? 'Get app' : 'Download'}</a>
+  </aside>
+  <script is:inline>
+    (function () {
+      var balk = document.getElementById('playbalk'); if (!balk) return;
+      var K = 'oeps-playbalk-dicht', DAGEN = 14;
+      var android = /Android/i.test(navigator.userAgent);
+      var inApp = document.referrer.indexOf('android-app://app.oeps') === 0 || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+      if (!android || inApp) return;
+      document.documentElement.classList.add('met-playbalk');
+      var t = 0; try { t = Number(localStorage.getItem(K)) || 0; } catch (e) {}
+      if (Date.now() - t < DAGEN * 864e5) return;
+      balk.hidden = false;
+      balk.querySelector('.playbalk-dicht').addEventListener('click', function () {
+        balk.hidden = true; try { localStorage.setItem(K, String(Date.now())); } catch (e) {}
+      });
+    })();
+  </script>
+)}
+<style>
+  .playbalk{display:flex;align-items:center;gap:10px;background:var(--wit);color:var(--marine);padding:10px 14px 10px 4px;border-bottom:1px solid rgba(20,33,61,.1)}
+  .playbalk[hidden]{display:none}
+  .playbalk-dicht{flex:none;width:36px;height:44px;background:transparent;border:0;font-size:24px;line-height:1;color:var(--zacht);cursor:pointer;margin-right:-6px}
+  .playbalk img{flex:none;width:48px;height:48px;border-radius:13px}
+  .playbalk-tekst{flex:1;min-width:0;line-height:1.25}
+  .playbalk-tekst b{display:block;font-weight:800;font-stretch:112%;font-size:16px}
+  .playbalk-tekst span{display:block;font-size:14px}
+  .playbalk-tekst small{display:block;font-size:12px;color:var(--zacht);white-space:nowrap}
+  .playbalk-knop{flex:none;background:var(--geel);color:var(--marine);font-weight:800;font-stretch:112%;font-size:15px;text-decoration:none;padding:11px 14px;border-radius:12px;white-space:nowrap}
+  :global(html.met-playbalk .appmelding),:global(html.met-playbalk .appbalk){display:none!important}
+</style>
