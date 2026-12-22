@@ -29,9 +29,13 @@ const link = SITE.play + '&referrer=' + encodeURIComponent('utm_source=oeps.app&
       document.documentElement.classList.add('met-playbalk');
       var t = 0; try { t = Number(localStorage.getItem(K)) || 0; } catch (e) {}
       if (Date.now() - t < DAGEN * 864e5) return;
-      balk.hidden = false;
+      // De blauwe knop in de kop is weg zolang deze balk in beeld is; daarna komt hij terug (nooit dubbel, nooit geen).
+      var html = document.documentElement;
+      function dubbel(ja) { html.classList.toggle('playbalk-in-beeld', ja); }
+      balk.hidden = false; dubbel(true);
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (i) { dubbel(i[i.length - 1].isIntersecting); }).observe(balk);
       balk.querySelector('.playbalk-dicht').addEventListener('click', function () {
-        balk.hidden = true; try { localStorage.setItem(K, String(Date.now())); } catch (e) {}
+        balk.hidden = true; dubbel(false); try { localStorage.setItem(K, String(Date.now())); } catch (e) {}
       });
     })();
   </script>
@@ -47,4 +51,5 @@ const link = SITE.play + '&referrer=' + encodeURIComponent('utm_source=oeps.app&
   .playbalk-tekst small{display:block;font-size:12px;color:var(--zacht);white-space:nowrap}
   .playbalk-knop{flex:none;background:var(--geel);color:var(--marine);font-weight:800;font-stretch:112%;font-size:15px;text-decoration:none;padding:11px 14px;border-radius:12px;white-space:nowrap}
   :global(html.met-playbalk .appmelding),:global(html.met-playbalk .appbalk){display:none!important}
+  :global(html.playbalk-in-beeld .kop .knop-klein){display:none}
 </style>
