@@ -2,13 +2,16 @@
 // 30 dec (Joël): op de homepage laten zien dat je je vaste lasten in één cirkel ziet. Kleuren gelijk aan de app. Bedragen zijn een voorbeeld.
 const { taal = 'nl' } = Astro.props;
 const en = taal === 'en';
+const BANK = true; // tekst over bijwerken met één bankbestand; alleen live als de schakelaar Banktransacties importeren voor iedereen aan staat
 const eur = (n) => '€' + n.toLocaleString(en ? 'en-GB' : 'nl-NL');
 const X = en ? {
-  kop: 'All your fixed costs in one circle', tekst: 'Rent, energy, insurance, your phone. One look and you see where your money goes each month.',
+  kop: 'Where does your money go each month?', tekst: 'Rent, energy, insurance, your phone. OEPS! puts it all in one circle.',
+  bankKop: 'New month? One file and you are up to date.', bank: 'Pick the file from your bank. OEPS! finds your fixed costs, you check them and save. The file stays on your own device.',
   tik: 'Tap a slice. Then you see how much it is.', vb: 'This is an example.', pm: 'a month', van: 'of your fixed costs',
   delen: [['Home', 950, 1], ['Energy', 145, 3], ['Insurance', 168, 4], ['Phone and internet', 62, 5], ['Transport', 89, 6], ['Other', 41, 0]],
 } : {
-  kop: 'Al je vaste lasten in één cirkel', tekst: 'Huur, stroom, verzekering, je telefoon. Eén keer kijken en je ziet waar je geld elke maand heen gaat.',
+  kop: 'Waar gaat je geld elke maand heen?', tekst: 'Huur, stroom, verzekering, je telefoon. OEPS! zet alles in één cirkel.',
+  bankKop: 'Nieuwe maand? Met 1 bestand ben je weer bij.', bank: 'Kies het bestand van je bank. OEPS! vindt je vaste lasten, jij kijkt ze na en bewaart. Het bestand blijft op je eigen toestel.',
   tik: 'Tik op een stukje. Dan zie je hoeveel het is.', vb: 'Dit is een voorbeeld.', pm: 'per maand', van: 'van je vaste lasten',
   delen: [['Wonen', 950, 1], ['Energie', 145, 3], ['Verzekeringen', 168, 4], ['Telefoon en internet', 62, 5], ['Vervoer', 89, 6], ['Andere dingen', 41, 0]],
 };
@@ -26,7 +29,7 @@ const bogen = X.delen.map(([naam, bedrag, kleur]) => {
       <div>
         <h2>{X.kop}</h2>
         <p>{X.tekst}</p>
-        <p class="vltik">{X.tik}</p>
+        {BANK && <div class="vlbank"><b>{X.bankKop}</b><span>{X.bank}</span></div>}
       </div>
       <div class="vlrechts" data-pm={X.pm} data-tot={eur(tot)}>
         <div class="vlcirkel">
@@ -35,6 +38,7 @@ const bogen = X.delen.map(([naam, bedrag, kleur]) => {
           </svg>
           <div class="vlmidden" aria-live="polite"><b>{eur(tot)}</b><span>{X.pm}</span></div>
         </div>
+        <p class="vltik">{X.tik}</p>
         <ul>{bogen.map((b) => <li><i class={`k${b.kleur}`}></i>{b.naam}</li>)}</ul>
         <small>{X.vb}</small>
       </div>
@@ -61,7 +65,9 @@ const bogen = X.delen.map(([naam, bedrag, kleur]) => {
   .vl{padding:56px 0 0}
   .vlkaart{background:var(--wit);border-radius:var(--rond);padding:32px 26px;box-shadow:var(--schaduw);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
   .vlkaart p{color:var(--zacht);font-size:19px;margin-top:12px;max-width:30em}
-  .vlkaart .vltik{color:var(--marine);font-weight:700;font-size:17px}
+  .vlkaart .vltik{color:var(--marine);font-weight:700;font-size:15px;margin:0;text-align:center}
+  .vlbank{background:var(--geel);border-radius:16px;padding:16px 18px;margin-top:20px;display:grid;gap:4px;font-size:16px}
+  .vlbank b{font-size:18px;font-stretch:112%}
   .vlrechts{display:flex;flex-direction:column;align-items:center;gap:14px}
   .vlcirkel{position:relative;width:min(100%,270px)}
   svg{display:block;width:100%;height:auto}
