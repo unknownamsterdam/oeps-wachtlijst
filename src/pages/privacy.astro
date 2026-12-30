@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../data/site.js';
+// 30 dec 2026: banktransacties importeren erbij (repo oeps-mail: public/lib/bank.js, src/bankbestand.js, src/bankstap.js).
 // 19 okt 2026: kortingscodes uit reclamemail erbij.
 // 13 okt 2026: uitgebreid met de app (Gmail, Outlook, doorsturen, AI) en de eisen van Google voor Gmail-toegang.
 // De teksten moeten kloppen met wat de app doet (repo oeps-mail) en met het scherm "Wat OEPS! met je mail doet".
@@ -34,6 +35,7 @@ import { SITE } from '../data/site.js';
       <li>Foto's en pdf's die je zelf toevoegt, zoals een kassabon of garantiebewijs.</li>
       <li>Wat we uit die mails en bonnen halen: winkel, product, prijs, ordernummer, aankoop- en leverdatum, retourtermijn, garantie, verlenging, opzegtermijn en pakketgegevens.</li>
       <li>Wat je zelf invult: keuzes (zoals "ik houd het"), notities, je postcode (om PostNL-pakketten te volgen), je adres (alleen voor een retourlabel), je kenteken (voor de APK) en de vervaldatum van documenten zoals je paspoort. Het nummer van je paspoort of rijbewijs vragen we niet.</li>
+      <li>Wat je bewaart als je banktransacties importeert (zie <a href="#bank">hieronder</a>).</li>
       <li>Berichtjes die je ons stuurt.</li>
       <li>Voor meldingen op je telefoon: het adres van je toestel waar meldingen naartoe gaan.</li>
     </ul>
@@ -46,6 +48,19 @@ import { SITE } from '../data/site.js';
       <li>Gewone mails van mensen openen we niet. We sturen niets vanuit je mailbox, veranderen niets en verwijderen niets.</li>
       <li>Reclame en nieuwsbrieven lezen we alleen om er een <b>kortingscode</b> uit te halen. In Gmail zoeken we daarvoor apart naar reclamemails met een code erin; in Outlook kijken we naar onderwerpen die op een actie lijken. Van zo'n mail bewaren we alleen de code, de winkel, wat de korting is, de voorwaarden en tot wanneer de code geldt. De mail zelf bewaren we niet. Je ziet de codes in de app onder Overzicht en kunt ze daar verbergen.</li>
       <li>Ontkoppelen kan altijd in de app, onder Account. Dan trekken we de toegang in en halen we niets meer op. Je kunt de toegang ook intrekken in je Google- of Microsoft-account.</li>
+    </ul>
+
+    <h3 id="bank">Banktransacties importeren</h3>
+    <p>Dit hoeft niet. Je kiest zelf of je een bestand van je bank gebruikt om je vaste lasten aan te vullen.</p>
+    <ul>
+      <li>Je eigen telefoon of computer leest het bestand. Het bestand gaat <b>niet</b> naar OEPS! en we bewaren het niet.</li>
+      <li>We krijgen geen toegang tot je bankrekening en vragen nooit om je bankwachtwoord. Je rekeningnummer en je saldo sturen we niet naar OEPS!.</li>
+      <li>Jij vinkt aan wat je wilt bewaren. Alleen daarvan bewaren we: de naam (ook zoals je bank die noemt), de groep, het bedrag, hoe vaak je betaalt, de laatste datum en of het een automatische incasso is.</li>
+      <li>Bewaar je je boodschappen? Dan bewaren we per supermarkt het gemiddelde bedrag per maand, en over hoeveel maanden dat is. Losse betalingen bewaren we niet.</li>
+      <li>Sommige betalingen kunnen iets persoonlijks zeggen, bijvoorbeeld over zorg of geloof. Die we herkennen, verbergen we eerst. Je ziet ze pas als je daar zelf om vraagt.</li>
+      <li>We onthouden wanneer je voor het laatst een bestand las. Vraag je ons de stappen te mailen, dan bewaren we ook welke bank je koos, tot je een bestand leest of op Niet meer nodig tikt.</li>
+      <li>Er komt geen AI aan te pas bij het lezen van je bestand.</li>
+      <li>Weghalen kan altijd: verwijder het item, of je account.</li>
     </ul>
 
     <h3>Waarvoor</h3>
@@ -151,7 +166,7 @@ import { SITE } from '../data/site.js';
     <h2>Contact</h2>
     <p>Vragen? Mail naar <a href={`mailto:${SITE.mail}`}>{SITE.mail}</a>.</p>
 
-    <p class="klein">Laatst bijgewerkt: 24 november 2026</p>
+    <p class="klein">Laatst bijgewerkt: 30 december 2026</p>
   </div>
 </Base>
 

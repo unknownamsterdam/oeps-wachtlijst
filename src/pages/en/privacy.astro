@@ -33,6 +33,7 @@ import { SITE } from '../../data/site.js';
       <li>Photos and PDFs you add yourself, such as a receipt or warranty certificate.</li>
       <li>What we take from those emails and receipts: shop, product, price, order number, purchase and delivery date, return period, warranty, renewal, notice period and parcel details.</li>
       <li>What you fill in yourself: choices (such as "I'm keeping it"), notes, your postcode (to track PostNL parcels), your address (only for a return label), your licence plate (for the MOT, called APK in the Netherlands) and the expiry date of documents such as your passport. We don't ask for the number of your passport or driving licence.</li>
+      <li>What you save when you import bank transactions (see <a href="#bank">below</a>).</li>
       <li>Messages you send us.</li>
       <li>For notifications on your phone: the address of your device that notifications are sent to.</li>
     </ul>
@@ -45,6 +46,19 @@ import { SITE } from '../../data/site.js';
       <li>We don't open ordinary emails from people. We don't send anything from your mailbox, change anything or delete anything.</li>
       <li>We only read ads and newsletters to take a <b>discount code</b> out of them. In Gmail we search separately for promotional emails with a code in them; in Outlook we look at subjects that look like a promotion. From such an email we only keep the code, the shop, what the discount is, the conditions and until when the code is valid. We don't keep the email itself. You see the codes in the app under Overview and can hide them there.</li>
       <li>You can always disconnect in the app, under Account. We then revoke the access and stop fetching anything. You can also revoke access in your Google or Microsoft account.</li>
+    </ul>
+
+    <h3 id="bank">Importing bank transactions</h3>
+    <p>This is optional. You choose whether to use a file from your bank to complete your fixed costs.</p>
+    <ul>
+      <li>Your own phone or computer reads the file. The file does <b>not</b> go to OEPS! and we don't keep it.</li>
+      <li>We don't get access to your bank account and never ask for your bank password. We don't send your account number or balance to OEPS!.</li>
+      <li>You tick what you want to save. Only for those items we store: the name (also as your bank writes it), the group, the amount, how often you pay, the last date and whether it is a direct debit.</li>
+      <li>Do you save your groceries? Then we store the average amount per month for each supermarket, and over how many months that is. We don't store separate payments.</li>
+      <li>Some payments can say something personal, for example about health or religion. The ones we recognise are hidden at first. You only see them if you ask for it.</li>
+      <li>We remember when you last read a file. If you ask us to email you the steps, we also store which bank you chose, until you read a file or tap No longer needed.</li>
+      <li>No AI is involved in reading your file.</li>
+      <li>You can always remove it: delete the item, or your account.</li>
     </ul>
 
     <h3>What for</h3>
@@ -150,7 +164,7 @@ import { SITE } from '../../data/site.js';
     <h2>Contact</h2>
     <p>Questions? Email <a href={`mailto:${SITE.mail}`}>{SITE.mail}</a>.</p>
 
-    <p class="klein">Last updated: 24 November 2026 (English translation: 24 November 2026)</p>
+    <p class="klein">Last updated: 30 December 2026 (English translation: 30 December 2026)</p>
   </div>
 </Base>
 
