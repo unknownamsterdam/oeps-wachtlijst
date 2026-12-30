@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Plaatje from './Plaatje.astro';
 import Wachtlijst from './Wachtlijst.astro';
 import Animatie from './Animatie.astro';
+import VasteLasten from './VasteLasten.astro';
 import { SITE, ONDERWERPEN, onderwerpIn } from '../data/site.js';
 import { vragen } from '../data/vragen.js';
 import { PAD } from '../i18n.js';
@@ -144,6 +145,8 @@ const andere = taal === 'en' ? PAD.nl.home : PAD.en.home;
       <p class="oplslot">{X.oplSlot}</p>
     </div>
   </section>
+
+  <VasteLasten taal={taal} />
 
   <section class="hoe">
     <div class="wrap">

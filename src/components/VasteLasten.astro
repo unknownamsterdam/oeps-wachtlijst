@@ -1,0 +1,80 @@
+---
+// 30 dec (Joël): op de homepage laten zien dat je je vaste lasten in één cirkel ziet. Kleuren gelijk aan de app. Bedragen zijn een voorbeeld.
+const { taal = 'nl' } = Astro.props;
+const en = taal === 'en';
+const eur = (n) => '€' + n.toLocaleString(en ? 'en-GB' : 'nl-NL');
+const X = en ? {
+  kop: 'All your fixed costs in one circle', tekst: 'Rent, energy, insurance, your phone. One look and you see where your money goes each month.',
+  tik: 'Tap a slice. Then you see how much it is.', vb: 'This is an example.', pm: 'a month', van: 'of your fixed costs',
+  delen: [['Home', 950, 1], ['Energy', 145, 3], ['Insurance', 168, 4], ['Phone and internet', 62, 5], ['Transport', 89, 6], ['Other', 41, 0]],
+} : {
+  kop: 'Al je vaste lasten in één cirkel', tekst: 'Huur, stroom, verzekering, je telefoon. Eén keer kijken en je ziet waar je geld elke maand heen gaat.',
+  tik: 'Tik op een stukje. Dan zie je hoeveel het is.', vb: 'Dit is een voorbeeld.', pm: 'per maand', van: 'van je vaste lasten',
+  delen: [['Wonen', 950, 1], ['Energie', 145, 3], ['Verzekeringen', 168, 4], ['Telefoon en internet', 62, 5], ['Vervoer', 89, 6], ['Andere dingen', 41, 0]],
+};
+const tot = X.delen.reduce((s, d) => s + d[1], 0);
+const punt = (r, h) => `${(90 + r * Math.sin(h)).toFixed(2)} ${(90 - r * Math.cos(h)).toFixed(2)}`;
+let hoek = 0;
+const bogen = X.delen.map(([naam, bedrag, kleur]) => {
+  const van = hoek + 0.012; hoek += (bedrag / tot) * Math.PI * 2; const naar = hoek - 0.012; const groot = naar - van > Math.PI ? 1 : 0;
+  return { naam, bedrag, kleur, p: Math.round((bedrag / tot) * 100), d: `M${punt(84, van)}A84 84 0 ${groot} 1 ${punt(84, naar)}L${punt(56, naar)}A56 56 0 ${groot} 0 ${punt(56, van)}Z` };
+});
+---
+<section class="vl">
+  <div class="wrap">
+    <div class="vlkaart">
+      <div>
+        <h2>{X.kop}</h2>
+        <p>{X.tekst}</p>
+        <p class="vltik">{X.tik}</p>
+      </div>
+      <div class="vlrechts" data-pm={X.pm} data-tot={eur(tot)}>
+        <div class="vlcirkel">
+          <svg viewBox="0 0 180 180" role="group" aria-label={X.kop}>
+            {bogen.map((b) => <path class={`k${b.kleur}`} d={b.d} role="button" tabindex="0" aria-label={`${b.naam}, ${eur(b.bedrag)}`} data-naam={b.naam} data-bedrag={eur(b.bedrag)} data-uitleg={`${b.p}% ${X.van}`}></path>)}
+          </svg>
+          <div class="vlmidden" aria-live="polite"><b>{eur(tot)}</b><span>{X.pm}</span></div>
+        </div>
+        <ul>{bogen.map((b) => <li><i class={`k${b.kleur}`}></i>{b.naam}</li>)}</ul>
+        <small>{X.vb}</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.vlrechts').forEach((el) => {
+    const midden = el.querySelector('.vlmidden'), paden = [...el.querySelectorAll('path')];
+    const zet = (p) => {
+      const aan = p && !p.classList.contains('aan') ? p : null;
+      paden.forEach((x) => { x.classList.toggle('aan', x === aan); x.classList.toggle('uit', !!aan && x !== aan); });
+      const b = document.createElement('b'), s = document.createElement('span');
+      b.textContent = aan ? aan.dataset.bedrag : el.dataset.tot;
+      s.textContent = aan ? `${aan.dataset.naam}, ${aan.dataset.uitleg}` : el.dataset.pm;
+      midden.replaceChildren(b, s);
+    };
+    paden.forEach((p) => { p.onclick = () => zet(p); p.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zet(p); } }; });
+  });
+</script>
+
+<style>
+  .vl{padding:56px 0 0}
+  .vlkaart{background:var(--wit);border-radius:var(--rond);padding:32px 26px;box-shadow:var(--schaduw);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+  .vlkaart p{color:var(--zacht);font-size:19px;margin-top:12px;max-width:30em}
+  .vlkaart .vltik{color:var(--marine);font-weight:700;font-size:17px}
+  .vlrechts{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .vlcirkel{position:relative;width:min(100%,270px)}
+  svg{display:block;width:100%;height:auto}
+  path{cursor:pointer;transition:opacity .2s}
+  path.uit{opacity:.3}
+  .vlmidden{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;gap:2px}
+  .vlmidden :global(b){font-size:26px;font-weight:800}
+  .vlmidden :global(span){font-size:13px;line-height:1.25;color:var(--zacht);max-width:120px}
+  ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:14px}
+  li{display:flex;align-items:center;gap:6px}
+  li i{width:12px;height:12px;border-radius:50%}
+  small{color:var(--zacht);font-size:13px}
+  .k0{fill:#E1E4EA;background:#E1E4EA}.k1{fill:#DAE9F9;background:#DAE9F9}.k3{fill:#DAF1E7;background:#DAF1E7}.k4{fill:#FCF1BE;background:#FCF1BE}.k5{fill:#E5E0FD;background:#E5E0FD}.k6{fill:#F9DEE9;background:#F9DEE9}
+  path{stroke:rgba(20,33,61,.18);stroke-width:1}
+  @media (max-width:800px){.vlkaart{grid-template-columns:1fr;gap:24px}}
+</style>
