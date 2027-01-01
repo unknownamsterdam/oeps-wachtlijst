@@ -105,6 +105,8 @@ export default {
     // 26 okt / 7 nov: eigen link per maker (oeps.app/m/<naam>) en de makerspagina (oeps.app/maker/<code>) draaien in oeps-mail.
     if (/^\/m\/[^/]+\/?$/.test(pad) || /^\/maker(-bevestig)?\/[^/]+\/?$/.test(pad)) return naarApp(request, env);
     // 24 okt: ruilbon. De pagina van de ontvanger (oeps.app/ruilbon/<code>) en het kaartje zitten in oeps-mail; de API loopt via /api/*.
+    // 1 jan: makers melden zichzelf aan (src/meedoen.js in oeps-mail)
+    if (pad === '/meedoen' || pad === '/meedoen/' || pad === '/meedoen.png') return naarApp(request, env);
     if (pad === '/ruilbon' || pad.startsWith('/ruilbon/')) return naarApp(request, env);
     // 18 nov: delen van voucher, kaartje of reservering (oeps.app/deel/<code>) zit ook in oeps-mail (src/delen.js).
     if (pad.startsWith('/deel/')) return naarApp(request, env);
