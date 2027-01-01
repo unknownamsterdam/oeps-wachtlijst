@@ -103,7 +103,7 @@ export default {
     // 23 okt: content hub voor creators (oud adres /makers). Wachtwoord en bestanden zitten in oeps-mail (privé repo), de site stuurt alleen door.
     if (pad === '/contenthub' || pad.startsWith('/contenthub/') || pad === '/makers' || pad.startsWith('/makers/')) return naarApp(request, env);
     // 26 okt / 7 nov: eigen link per maker (oeps.app/m/<naam>) en de makerspagina (oeps.app/maker/<code>) draaien in oeps-mail.
-    if (/^\/m\/[^/]+\/?$/.test(pad) || /^\/maker\/[^/]+\/?$/.test(pad)) return naarApp(request, env);
+    if (/^\/m\/[^/]+\/?$/.test(pad) || /^\/maker(-bevestig)?\/[^/]+\/?$/.test(pad)) return naarApp(request, env);
     // 24 okt: ruilbon. De pagina van de ontvanger (oeps.app/ruilbon/<code>) en het kaartje zitten in oeps-mail; de API loopt via /api/*.
     if (pad === '/ruilbon' || pad.startsWith('/ruilbon/')) return naarApp(request, env);
     // 18 nov: delen van voucher, kaartje of reservering (oeps.app/deel/<code>) zit ook in oeps-mail (src/delen.js).
